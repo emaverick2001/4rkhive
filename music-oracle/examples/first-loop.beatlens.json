@@ -1,0 +1,288 @@
+{
+ "file": "first_loop_render.wav",
+ "duration_s": 13.7,
+ "tempo_bpm": 143.6,
+ "sections_s": [
+  0.0,
+  13.7
+ ],
+ "top_hardness_moments": [
+  {
+   "t": 0.7,
+   "hardness": 0.0
+  },
+  {
+   "t": 7.2,
+   "hardness": 0.75
+  },
+  {
+   "t": 12.3,
+   "hardness": 1.0
+  }
+ ],
+ "mean_hardness": 0.231,
+ "max_hardness": 1.0,
+ "slices": [
+  {
+   "t": 0.2,
+   "onset": 0.0,
+   "sub": 0.0,
+   "bass": 0.093,
+   "loud": 0.159,
+   "bright_hz": 539,
+   "hardness": 0.0
+  },
+  {
+   "t": 0.7,
+   "onset": 0.195,
+   "sub": 0.0,
+   "bass": 0.036,
+   "loud": 0.096,
+   "bright_hz": 630,
+   "hardness": 0.001
+  },
+  {
+   "t": 1.1,
+   "onset": 0.192,
+   "sub": 0.0,
+   "bass": 0.004,
+   "loud": 0.053,
+   "bright_hz": 639,
+   "hardness": 0.0
+  },
+  {
+   "t": 1.6,
+   "onset": 0.119,
+   "sub": 0.0,
+   "bass": 0.023,
+   "loud": 0.045,
+   "bright_hz": 728,
+   "hardness": 0.0
+  },
+  {
+   "t": 2.1,
+   "onset": 0.0,
+   "sub": 0.0,
+   "bass": 0.082,
+   "loud": 0.167,
+   "bright_hz": 507,
+   "hardness": 0.0
+  },
+  {
+   "t": 2.5,
+   "onset": 0.024,
+   "sub": 0.0,
+   "bass": 0.023,
+   "loud": 0.076,
+   "bright_hz": 522,
+   "hardness": 0.0
+  },
+  {
+   "t": 3.0,
+   "onset": 0.077,
+   "sub": 0.0,
+   "bass": 0.0,
+   "loud": 0.0,
+   "bright_hz": 600,
+   "hardness": 0.0
+  },
+  {
+   "t": 3.5,
+   "onset": 0.275,
+   "sub": 0.0,
+   "bass": 0.086,
+   "loud": 0.121,
+   "bright_hz": 657,
+   "hardness": 0.003
+  },
+  {
+   "t": 3.9,
+   "onset": 0.182,
+   "sub": 0.0,
+   "bass": 0.087,
+   "loud": 0.153,
+   "bright_hz": 588,
+   "hardness": 0.002
+  },
+  {
+   "t": 4.4,
+   "onset": 0.062,
+   "sub": 0.0,
+   "bass": 0.024,
+   "loud": 0.025,
+   "bright_hz": 536,
+   "hardness": 0.0
+  },
+  {
+   "t": 4.9,
+   "onset": 0.117,
+   "sub": 0.0,
+   "bass": 0.001,
+   "loud": 0.0,
+   "bright_hz": 616,
+   "hardness": 0.0
+  },
+  {
+   "t": 5.3,
+   "onset": 0.17,
+   "sub": 0.0,
+   "bass": 0.128,
+   "loud": 0.186,
+   "bright_hz": 553,
+   "hardness": 0.004
+  },
+  {
+   "t": 5.8,
+   "onset": 0.026,
+   "sub": 0.0,
+   "bass": 0.061,
+   "loud": 0.127,
+   "bright_hz": 475,
+   "hardness": 0.0
+  },
+  {
+   "t": 6.2,
+   "onset": 0.261,
+   "sub": 0.0,
+   "bass": 0.014,
+   "loud": 0.006,
+   "bright_hz": 605,
+   "hardness": 0.0
+  },
+  {
+   "t": 6.7,
+   "onset": 0.464,
+   "sub": 0.192,
+   "bass": 0.16,
+   "loud": 0.246,
+   "bright_hz": 1179,
+   "hardness": 0.049
+  },
+  {
+   "t": 7.2,
+   "onset": 0.544,
+   "sub": 1.0,
+   "bass": 0.064,
+   "loud": 0.923,
+   "bright_hz": 1507,
+   "hardness": 0.752
+  },
+  {
+   "t": 7.6,
+   "onset": 0.634,
+   "sub": 0.707,
+   "bass": 0.017,
+   "loud": 0.717,
+   "bright_hz": 2292,
+   "hardness": 0.469
+  },
+  {
+   "t": 8.1,
+   "onset": 0.302,
+   "sub": 0.508,
+   "bass": 0.142,
+   "loud": 0.599,
+   "bright_hz": 1634,
+   "hardness": 0.157
+  },
+  {
+   "t": 8.6,
+   "onset": 0.653,
+   "sub": 0.716,
+   "bass": 0.182,
+   "loud": 0.746,
+   "bright_hz": 1969,
+   "hardness": 0.585
+  },
+  {
+   "t": 9.0,
+   "onset": 0.857,
+   "sub": 0.923,
+   "bass": 0.035,
+   "loud": 0.855,
+   "bright_hz": 1800,
+   "hardness": 0.996
+  },
+  {
+   "t": 9.5,
+   "onset": 0.466,
+   "sub": 0.627,
+   "bass": 0.011,
+   "loud": 0.63,
+   "bright_hz": 2362,
+   "hardness": 0.267
+  },
+  {
+   "t": 10.0,
+   "onset": 0.542,
+   "sub": 0.424,
+   "bass": 0.0,
+   "loud": 0.446,
+   "bright_hz": 1789,
+   "hardness": 0.147
+  },
+  {
+   "t": 10.4,
+   "onset": 0.571,
+   "sub": 0.225,
+   "bass": 1.0,
+   "loud": 0.977,
+   "bright_hz": 1419,
+   "hardness": 0.714
+  },
+  {
+   "t": 10.9,
+   "onset": 0.561,
+   "sub": 0.107,
+   "bass": 0.735,
+   "loud": 0.764,
+   "bright_hz": 1589,
+   "hardness": 0.368
+  },
+  {
+   "t": 11.4,
+   "onset": 0.404,
+   "sub": 0.1,
+   "bass": 0.662,
+   "loud": 0.695,
+   "bright_hz": 2568,
+   "hardness": 0.219
+  },
+  {
+   "t": 11.8,
+   "onset": 1.0,
+   "sub": 0.072,
+   "bass": 0.48,
+   "loud": 0.506,
+   "bright_hz": 1950,
+   "hardness": 0.286
+  },
+  {
+   "t": 12.3,
+   "onset": 0.65,
+   "sub": 0.534,
+   "bass": 0.808,
+   "loud": 1.0,
+   "bright_hz": 1484,
+   "hardness": 1.0
+  },
+  {
+   "t": 12.7,
+   "onset": 0.704,
+   "sub": 0.579,
+   "bass": 0.256,
+   "loud": 0.753,
+   "bright_hz": 1925,
+   "hardness": 0.571
+  },
+  {
+   "t": 13.2,
+   "onset": 0.274,
+   "sub": 0.435,
+   "bass": 0.169,
+   "loud": 0.538,
+   "bright_hz": 1761,
+   "hardness": 0.116
+  }
+ ]
+}
