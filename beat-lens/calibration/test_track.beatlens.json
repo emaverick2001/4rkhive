@@ -1,0 +1,820 @@
+{
+ "file": "test_track.wav",
+ "duration_s": 40.0,
+ "tempo_bpm": 143.6,
+ "sections_s": [
+  0.0,
+  8.1,
+  20.2,
+  26.2,
+  40.0
+ ],
+ "top_hardness_moments": [
+  {
+   "t": 2.1,
+   "hardness": 0.0
+  },
+  {
+   "t": 9.5,
+   "hardness": 0.3
+  },
+  {
+   "t": 15.1,
+   "hardness": 0.32
+  },
+  {
+   "t": 20.2,
+   "hardness": 0.0
+  },
+  {
+   "t": 26.2,
+   "hardness": 0.97
+  },
+  {
+   "t": 31.8,
+   "hardness": 1.0
+  },
+  {
+   "t": 37.4,
+   "hardness": 1.0
+  }
+ ],
+ "mean_hardness": 0.343,
+ "max_hardness": 1.0,
+ "slices": [
+  {
+   "t": 0.2,
+   "onset": 0.002,
+   "sub": 0.0,
+   "bass": 0.009,
+   "loud": 0.207,
+   "bright_hz": 352,
+   "hardness": 0.0
+  },
+  {
+   "t": 0.7,
+   "onset": 0.001,
+   "sub": 0.0,
+   "bass": 0.006,
+   "loud": 0.217,
+   "bright_hz": 335,
+   "hardness": 0.0
+  },
+  {
+   "t": 1.1,
+   "onset": 0.0,
+   "sub": 0.0,
+   "bass": 0.006,
+   "loud": 0.217,
+   "bright_hz": 335,
+   "hardness": 0.0
+  },
+  {
+   "t": 1.6,
+   "onset": 0.008,
+   "sub": 0.0,
+   "bass": 0.006,
+   "loud": 0.2,
+   "bright_hz": 370,
+   "hardness": 0.0
+  },
+  {
+   "t": 2.1,
+   "onset": 0.186,
+   "sub": 0.0,
+   "bass": 0.007,
+   "loud": 0.11,
+   "bright_hz": 252,
+   "hardness": 0.0
+  },
+  {
+   "t": 2.5,
+   "onset": 0.001,
+   "sub": 0.0,
+   "bass": 0.006,
+   "loud": 0.217,
+   "bright_hz": 335,
+   "hardness": 0.0
+  },
+  {
+   "t": 3.0,
+   "onset": 0.001,
+   "sub": 0.0,
+   "bass": 0.006,
+   "loud": 0.217,
+   "bright_hz": 335,
+   "hardness": 0.0
+  },
+  {
+   "t": 3.5,
+   "onset": 0.001,
+   "sub": 0.0,
+   "bass": 0.006,
+   "loud": 0.217,
+   "bright_hz": 335,
+   "hardness": 0.0
+  },
+  {
+   "t": 3.9,
+   "onset": 0.196,
+   "sub": 0.0,
+   "bass": 0.006,
+   "loud": 0.094,
+   "bright_hz": 285,
+   "hardness": 0.0
+  },
+  {
+   "t": 4.4,
+   "onset": 0.0,
+   "sub": 0.0,
+   "bass": 0.006,
+   "loud": 0.217,
+   "bright_hz": 335,
+   "hardness": 0.0
+  },
+  {
+   "t": 4.9,
+   "onset": 0.001,
+   "sub": 0.0,
+   "bass": 0.006,
+   "loud": 0.217,
+   "bright_hz": 335,
+   "hardness": 0.0
+  },
+  {
+   "t": 5.3,
+   "onset": 0.0,
+   "sub": 0.0,
+   "bass": 0.006,
+   "loud": 0.217,
+   "bright_hz": 335,
+   "hardness": 0.0
+  },
+  {
+   "t": 5.8,
+   "onset": 0.058,
+   "sub": 0.0,
+   "bass": 0.006,
+   "loud": 0.094,
+   "bright_hz": 282,
+   "hardness": 0.0
+  },
+  {
+   "t": 6.2,
+   "onset": 0.138,
+   "sub": 0.0,
+   "bass": 0.006,
+   "loud": 0.217,
+   "bright_hz": 336,
+   "hardness": 0.0
+  },
+  {
+   "t": 6.7,
+   "onset": 0.001,
+   "sub": 0.0,
+   "bass": 0.006,
+   "loud": 0.217,
+   "bright_hz": 335,
+   "hardness": 0.0
+  },
+  {
+   "t": 7.2,
+   "onset": 0.001,
+   "sub": 0.0,
+   "bass": 0.006,
+   "loud": 0.217,
+   "bright_hz": 335,
+   "hardness": 0.0
+  },
+  {
+   "t": 7.6,
+   "onset": 0.059,
+   "sub": 0.0,
+   "bass": 0.006,
+   "loud": 0.175,
+   "bright_hz": 328,
+   "hardness": 0.0
+  },
+  {
+   "t": 8.1,
+   "onset": 0.549,
+   "sub": 0.295,
+   "bass": 0.613,
+   "loud": 0.494,
+   "bright_hz": 1161,
+   "hardness": 0.156
+  },
+  {
+   "t": 8.6,
+   "onset": 0.514,
+   "sub": 0.304,
+   "bass": 0.65,
+   "loud": 0.512,
+   "bright_hz": 1399,
+   "hardness": 0.159
+  },
+  {
+   "t": 9.0,
+   "onset": 0.725,
+   "sub": 0.316,
+   "bass": 0.712,
+   "loud": 0.499,
+   "bright_hz": 1395,
+   "hardness": 0.234
+  },
+  {
+   "t": 9.5,
+   "onset": 0.607,
+   "sub": 0.365,
+   "bass": 0.923,
+   "loud": 0.625,
+   "bright_hz": 1444,
+   "hardness": 0.304
+  },
+  {
+   "t": 10.0,
+   "onset": 0.603,
+   "sub": 0.386,
+   "bass": 0.836,
+   "loud": 0.619,
+   "bright_hz": 1410,
+   "hardness": 0.288
+  },
+  {
+   "t": 10.4,
+   "onset": 0.574,
+   "sub": 0.37,
+   "bass": 0.766,
+   "loud": 0.584,
+   "bright_hz": 1258,
+   "hardness": 0.242
+  },
+  {
+   "t": 10.9,
+   "onset": 0.638,
+   "sub": 0.354,
+   "bass": 0.76,
+   "loud": 0.569,
+   "bright_hz": 1268,
+   "hardness": 0.256
+  },
+  {
+   "t": 11.4,
+   "onset": 0.628,
+   "sub": 0.327,
+   "bass": 0.681,
+   "loud": 0.56,
+   "bright_hz": 1443,
+   "hardness": 0.225
+  },
+  {
+   "t": 11.8,
+   "onset": 0.5,
+   "sub": 0.312,
+   "bass": 0.633,
+   "loud": 0.551,
+   "bright_hz": 1457,
+   "hardness": 0.166
+  },
+  {
+   "t": 12.3,
+   "onset": 0.553,
+   "sub": 0.317,
+   "bass": 0.681,
+   "loud": 0.545,
+   "bright_hz": 1749,
+   "hardness": 0.19
+  },
+  {
+   "t": 12.7,
+   "onset": 0.908,
+   "sub": 0.323,
+   "bass": 0.726,
+   "loud": 0.537,
+   "bright_hz": 1741,
+   "hardness": 0.322
+  },
+  {
+   "t": 13.2,
+   "onset": 0.753,
+   "sub": 0.314,
+   "bass": 0.688,
+   "loud": 0.532,
+   "bright_hz": 1570,
+   "hardness": 0.253
+  },
+  {
+   "t": 13.7,
+   "onset": 0.485,
+   "sub": 0.3,
+   "bass": 0.622,
+   "loud": 0.524,
+   "bright_hz": 1429,
+   "hardness": 0.149
+  },
+  {
+   "t": 14.1,
+   "onset": 0.504,
+   "sub": 0.301,
+   "bass": 0.642,
+   "loud": 0.51,
+   "bright_hz": 1422,
+   "hardness": 0.154
+  },
+  {
+   "t": 14.6,
+   "onset": 0.721,
+   "sub": 0.315,
+   "bass": 0.708,
+   "loud": 0.501,
+   "bright_hz": 1399,
+   "hardness": 0.233
+  },
+  {
+   "t": 15.1,
+   "onset": 0.621,
+   "sub": 0.372,
+   "bass": 0.954,
+   "loud": 0.63,
+   "bright_hz": 1458,
+   "hardness": 0.323
+  },
+  {
+   "t": 15.5,
+   "onset": 0.605,
+   "sub": 0.383,
+   "bass": 0.821,
+   "loud": 0.618,
+   "bright_hz": 1467,
+   "hardness": 0.285
+  },
+  {
+   "t": 16.0,
+   "onset": 0.566,
+   "sub": 0.367,
+   "bass": 0.756,
+   "loud": 0.583,
+   "bright_hz": 1239,
+   "hardness": 0.235
+  },
+  {
+   "t": 16.5,
+   "onset": 0.626,
+   "sub": 0.354,
+   "bass": 0.761,
+   "loud": 0.567,
+   "bright_hz": 1264,
+   "hardness": 0.25
+  },
+  {
+   "t": 16.9,
+   "onset": 0.653,
+   "sub": 0.33,
+   "bass": 0.691,
+   "loud": 0.562,
+   "bright_hz": 1382,
+   "hardness": 0.237
+  },
+  {
+   "t": 17.4,
+   "onset": 0.491,
+   "sub": 0.311,
+   "bass": 0.633,
+   "loud": 0.548,
+   "bright_hz": 1521,
+   "hardness": 0.162
+  },
+  {
+   "t": 17.9,
+   "onset": 0.54,
+   "sub": 0.315,
+   "bass": 0.668,
+   "loud": 0.543,
+   "bright_hz": 1778,
+   "hardness": 0.183
+  },
+  {
+   "t": 18.3,
+   "onset": 0.902,
+   "sub": 0.324,
+   "bass": 0.726,
+   "loud": 0.538,
+   "bright_hz": 1750,
+   "hardness": 0.321
+  },
+  {
+   "t": 18.8,
+   "onset": 0.739,
+   "sub": 0.316,
+   "bass": 0.697,
+   "loud": 0.531,
+   "bright_hz": 1556,
+   "hardness": 0.251
+  },
+  {
+   "t": 19.2,
+   "onset": 0.498,
+   "sub": 0.301,
+   "bass": 0.629,
+   "loud": 0.526,
+   "bright_hz": 1446,
+   "hardness": 0.155
+  },
+  {
+   "t": 19.7,
+   "onset": 0.497,
+   "sub": 0.299,
+   "bass": 0.634,
+   "loud": 0.509,
+   "bright_hz": 1404,
+   "hardness": 0.149
+  },
+  {
+   "t": 20.2,
+   "onset": 0.179,
+   "sub": 0.0,
+   "bass": 0.0,
+   "loud": 0.023,
+   "bright_hz": 385,
+   "hardness": 0.0
+  },
+  {
+   "t": 20.6,
+   "onset": 0.0,
+   "sub": 0.0,
+   "bass": 0.0,
+   "loud": 0.037,
+   "bright_hz": 358,
+   "hardness": 0.0
+  },
+  {
+   "t": 21.1,
+   "onset": 0.0,
+   "sub": 0.0,
+   "bass": 0.0,
+   "loud": 0.037,
+   "bright_hz": 358,
+   "hardness": 0.0
+  },
+  {
+   "t": 21.6,
+   "onset": 0.094,
+   "sub": 0.0,
+   "bass": 0.0,
+   "loud": 0.0,
+   "bright_hz": 237,
+   "hardness": 0.0
+  },
+  {
+   "t": 22.0,
+   "onset": 0.071,
+   "sub": 0.0,
+   "bass": 0.0,
+   "loud": 0.0,
+   "bright_hz": 279,
+   "hardness": 0.0
+  },
+  {
+   "t": 22.5,
+   "onset": 0.0,
+   "sub": 0.0,
+   "bass": 0.0,
+   "loud": 0.037,
+   "bright_hz": 358,
+   "hardness": 0.0
+  },
+  {
+   "t": 23.0,
+   "onset": 0.0,
+   "sub": 0.0,
+   "bass": 0.0,
+   "loud": 0.037,
+   "bright_hz": 358,
+   "hardness": 0.0
+  },
+  {
+   "t": 23.4,
+   "onset": 0.094,
+   "sub": 0.0,
+   "bass": 0.0,
+   "loud": 0.0,
+   "bright_hz": 576,
+   "hardness": 0.0
+  },
+  {
+   "t": 23.9,
+   "onset": 0.073,
+   "sub": 0.0,
+   "bass": 0.0,
+   "loud": 0.0,
+   "bright_hz": 175,
+   "hardness": 0.0
+  },
+  {
+   "t": 24.4,
+   "onset": 0.0,
+   "sub": 0.0,
+   "bass": 0.0,
+   "loud": 0.037,
+   "bright_hz": 358,
+   "hardness": 0.0
+  },
+  {
+   "t": 24.8,
+   "onset": 0.0,
+   "sub": 0.0,
+   "bass": 0.0,
+   "loud": 0.037,
+   "bright_hz": 358,
+   "hardness": 0.0
+  },
+  {
+   "t": 25.3,
+   "onset": 0.0,
+   "sub": 0.0,
+   "bass": 0.0,
+   "loud": 0.034,
+   "bright_hz": 446,
+   "hardness": 0.0
+  },
+  {
+   "t": 25.8,
+   "onset": 0.093,
+   "sub": 0.0,
+   "bass": 0.0,
+   "loud": 0.0,
+   "bright_hz": 222,
+   "hardness": 0.0
+  },
+  {
+   "t": 26.2,
+   "onset": 0.747,
+   "sub": 0.956,
+   "bass": 0.966,
+   "loud": 0.993,
+   "bright_hz": 2003,
+   "hardness": 0.971
+  },
+  {
+   "t": 26.7,
+   "onset": 0.842,
+   "sub": 1.0,
+   "bass": 0.591,
+   "loud": 0.972,
+   "bright_hz": 2060,
+   "hardness": 0.934
+  },
+  {
+   "t": 27.1,
+   "onset": 0.912,
+   "sub": 0.965,
+   "bass": 0.562,
+   "loud": 0.934,
+   "bright_hz": 1786,
+   "hardness": 0.934
+  },
+  {
+   "t": 27.6,
+   "onset": 0.743,
+   "sub": 0.937,
+   "bass": 0.631,
+   "loud": 0.929,
+   "bright_hz": 2287,
+   "hardness": 0.767
+  },
+  {
+   "t": 28.1,
+   "onset": 0.97,
+   "sub": 0.884,
+   "bass": 0.579,
+   "loud": 0.915,
+   "bright_hz": 2344,
+   "hardness": 0.924
+  },
+  {
+   "t": 28.5,
+   "onset": 0.696,
+   "sub": 0.847,
+   "bass": 0.486,
+   "loud": 0.898,
+   "bright_hz": 2081,
+   "hardness": 0.599
+  },
+  {
+   "t": 29.0,
+   "onset": 0.86,
+   "sub": 0.843,
+   "bass": 0.509,
+   "loud": 0.891,
+   "bright_hz": 2285,
+   "hardness": 0.742
+  },
+  {
+   "t": 29.5,
+   "onset": 0.928,
+   "sub": 0.857,
+   "bass": 0.602,
+   "loud": 0.874,
+   "bright_hz": 2439,
+   "hardness": 0.835
+  },
+  {
+   "t": 29.9,
+   "onset": 0.718,
+   "sub": 0.843,
+   "bass": 0.607,
+   "loud": 0.876,
+   "bright_hz": 2102,
+   "hardness": 0.643
+  },
+  {
+   "t": 30.4,
+   "onset": 0.794,
+   "sub": 0.812,
+   "bass": 0.508,
+   "loud": 0.865,
+   "bright_hz": 1994,
+   "hardness": 0.647
+  },
+  {
+   "t": 30.9,
+   "onset": 0.895,
+   "sub": 0.81,
+   "bass": 0.476,
+   "loud": 0.851,
+   "bright_hz": 1769,
+   "hardness": 0.704
+  },
+  {
+   "t": 31.3,
+   "onset": 0.718,
+   "sub": 0.827,
+   "bass": 0.567,
+   "loud": 0.833,
+   "bright_hz": 1944,
+   "hardness": 0.59
+  },
+  {
+   "t": 31.8,
+   "onset": 0.744,
+   "sub": 0.974,
+   "bass": 0.996,
+   "loud": 0.999,
+   "bright_hz": 1999,
+   "hardness": 0.997
+  },
+  {
+   "t": 32.3,
+   "onset": 0.808,
+   "sub": 0.994,
+   "bass": 0.581,
+   "loud": 0.967,
+   "bright_hz": 2136,
+   "hardness": 0.884
+  },
+  {
+   "t": 32.7,
+   "onset": 0.907,
+   "sub": 0.956,
+   "bass": 0.546,
+   "loud": 0.93,
+   "bright_hz": 1859,
+   "hardness": 0.912
+  },
+  {
+   "t": 33.2,
+   "onset": 0.751,
+   "sub": 0.937,
+   "bass": 0.628,
+   "loud": 0.927,
+   "bright_hz": 2284,
+   "hardness": 0.773
+  },
+  {
+   "t": 33.6,
+   "onset": 1.0,
+   "sub": 0.889,
+   "bass": 0.592,
+   "loud": 0.917,
+   "bright_hz": 2324,
+   "hardness": 0.964
+  },
+  {
+   "t": 34.1,
+   "onset": 0.686,
+   "sub": 0.849,
+   "bass": 0.494,
+   "loud": 0.901,
+   "bright_hz": 2134,
+   "hardness": 0.596
+  },
+  {
+   "t": 34.6,
+   "onset": 0.84,
+   "sub": 0.837,
+   "bass": 0.497,
+   "loud": 0.894,
+   "bright_hz": 2193,
+   "hardness": 0.718
+  },
+  {
+   "t": 35.0,
+   "onset": 0.955,
+   "sub": 0.854,
+   "bass": 0.599,
+   "loud": 0.871,
+   "bright_hz": 2355,
+   "hardness": 0.853
+  },
+  {
+   "t": 35.5,
+   "onset": 0.699,
+   "sub": 0.843,
+   "bass": 0.615,
+   "loud": 0.874,
+   "bright_hz": 2060,
+   "hardness": 0.626
+  },
+  {
+   "t": 36.0,
+   "onset": 0.755,
+   "sub": 0.814,
+   "bass": 0.521,
+   "loud": 0.867,
+   "bright_hz": 2020,
+   "hardness": 0.622
+  },
+  {
+   "t": 36.4,
+   "onset": 0.915,
+   "sub": 0.806,
+   "bass": 0.475,
+   "loud": 0.85,
+   "bright_hz": 1753,
+   "hardness": 0.715
+  },
+  {
+   "t": 36.9,
+   "onset": 0.711,
+   "sub": 0.815,
+   "bass": 0.553,
+   "loud": 0.828,
+   "bright_hz": 1954,
+   "hardness": 0.57
+  },
+  {
+   "t": 37.4,
+   "onset": 0.752,
+   "sub": 0.987,
+   "bass": 1.0,
+   "loud": 1.0,
+   "bright_hz": 1947,
+   "hardness": 1.0
+  },
+  {
+   "t": 37.8,
+   "onset": 0.784,
+   "sub": 0.999,
+   "bass": 0.576,
+   "loud": 0.969,
+   "bright_hz": 2085,
+   "hardness": 0.861
+  },
+  {
+   "t": 38.3,
+   "onset": 0.904,
+   "sub": 0.954,
+   "bass": 0.534,
+   "loud": 0.931,
+   "bright_hz": 1876,
+   "hardness": 0.902
+  },
+  {
+   "t": 38.8,
+   "onset": 0.778,
+   "sub": 0.93,
+   "bass": 0.62,
+   "loud": 0.923,
+   "bright_hz": 2222,
+   "hardness": 0.79
+  },
+  {
+   "t": 39.2,
+   "onset": 1.0,
+   "sub": 0.888,
+   "bass": 0.601,
+   "loud": 0.909,
+   "bright_hz": 2329,
+   "hardness": 0.959
+  },
+  {
+   "t": 39.7,
+   "onset": 0.665,
+   "sub": 0.838,
+   "bass": 0.5,
+   "loud": 0.895,
+   "bright_hz": 2262,
+   "hardness": 0.571
+  }
+ ]
+}

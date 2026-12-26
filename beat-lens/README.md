@@ -48,6 +48,14 @@ estimator has read ~143.6 BPM on tracks of differing true tempo.
 Trust the hardness, sub, bass and section layers; ignore BPM until
 that layer is rebuilt.
 
+## Calibration: how this tool grows
+The `calibration/` folder is the tool's memory: maps graded by human
+ears, stored as ground truth. Every detector change must pass every
+row without regressing, and any user can add a row by grading a map
+with the feedback template in that folder. Usage makes the tool
+smarter only when the grading comes back; that loop is the design,
+not an afterthought. See `calibration/README.md`.
+
 ## Verified (2026-12-26)
 Synthetic 40s test track with known sections: soft intro 0-8s, drop 8-20s,
 breakdown 20-26s, harder drop 26-40s. Curve read back exactly: 0.00 intro,
