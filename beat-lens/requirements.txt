@@ -3,3 +3,4 @@ matplotlib
 numpy
 scipy
 soundfile
+mir_eval>=0.8

@@ -41,9 +41,18 @@ Ground truth from the slice data:
   Entrance, drop and outro verified against the slices. The middle
   boundaries sit where v1 also fired (42.9, 51.3, 70.3, 78.7), two
   independent detectors agreeing they are real internal changes.
-- Open subproblem, stated honestly: whether the sustained sub glides
-  or holds pitch is not answered by this map. That takes a pitch
-  tracking layer, not yet built.
+- The glide question, ANSWERED 2026-12-26 by the pitch layer
+  (`pitch.py`: 300 Hz lowpass, librosa.pyin, plateau and transition
+  analysis over 27-89s). 44 plateaus. Home pitch sits at the B0 area
+  (the tracker reads about 22.5 in midi terms, at the floor of its
+  range, so the note label is approximate; the pattern is not). A
+  repeating melodic cycle: B up to D#, up to G/G#, falling back to
+  B, for the whole floor. 25 transitions classify as glides against
+  18 steps, including unambiguous slides of about 9 semitones
+  stretched over 1 to 2 seconds; most steps are same-pitch
+  re-articulations. Verdict: the 808 GLIDES between held plateaus.
+  It is a melodic line, not a drone and not punches. (Listening
+  question Q2 from 2026-12-13, closed.)
 
 ## lovbug_the_beginning.beatlens.json
 "The Beginning" by lovbug (@lllovbug), featuring Waifu, Kiryano, Dior

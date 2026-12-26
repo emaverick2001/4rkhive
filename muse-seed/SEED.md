@@ -106,6 +106,14 @@ streak. A correction feeds the criteria; it does not reset the
 ladder. Accuracy integrated over runs is the whole case, and it
 makes itself.
 
+Gate rule: progression is never a flow, it is a sequence of gated
+transitions. Before the system proceeds to any next transition
+state, the human passes a gate, and each transition is presented to
+them as an actionable task, a concrete item they can approve,
+correct, or refuse, never as a status they merely observe.
+Eligibility is not advancement: when the record earns a transition,
+the system prepares the task and waits.
+
 ## Memory
 
 Keep three layers, in the templates' shapes:

@@ -102,3 +102,16 @@ Verified before/after, same files:
 Still known-weak, unchanged from v1: the tempo estimator. It has read
 143.6 BPM on tracks of differing true tempo (the 140 BPM test track
 included). Do not trust the BPM figure until that layer is rebuilt.
+
+## Grading the detector, and the pitch layer
+`evaluate.py` scores the section detector against the calibration
+table with mir_eval: pairwise F and boundary hit-rate F at +-0.5s and
++-3s. Baseline scores live in `calibration/scores.md`. Any detector
+change re-runs it; no row may regress.
+
+`pitch.py <audio> <start> <end>` answers the question the hardness map
+cannot: on a sustained sub, does the pitch glide between notes or
+hold and step? Lowpass to the sub region, pyin pitch tracking,
+plateau and transition analysis. First result, on Foreign's floor:
+the 808 glides, a melodic line anchored at B. Details in
+`calibration/ground-truth.md`.
