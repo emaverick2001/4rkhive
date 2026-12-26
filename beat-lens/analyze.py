@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Beat Lens v1 — first working signal.
+Beat Lens v2 — the resolution pass.
 
 Reads an audio file and writes:
   <name>.beatlens.json  timestamped feature map (the part Muse reads)
@@ -14,7 +14,8 @@ Features per time slice (~0.5s hop):
   bright     spectral centroid (timbre brightness)
   hardness   onset x low-end x loudness, normalised 0..1
 
-Plus: tempo estimate, section boundaries from novelty peaks,
+Plus: tempo estimate, section boundaries from multi-channel novelty
+with a segment-merge pass (v2),
 and the top hardness moments with timestamps.
 
 Usage: analyze.py <audio-file> [out-dir]
@@ -84,15 +85,50 @@ def main():
     low = norm(sub_s) * 0.6 + norm(bass_s) * 0.4
     hardness = norm(norm(onset_s) * low * norm(rms_s))
 
-    # section boundaries: novelty peaks on hardness + brightness change
-    novelty = np.abs(np.diff(hardness)) + np.abs(np.diff(norm(cent_s))) * 0.5
-    thresh = max(0.10, float(np.percentile(novelty, 92)))
+    # Section boundaries (v2): windowed multi-channel novelty.
+    # The detector compares the mean channel levels of the ~4s before and
+    # after each slice across every channel the lens hears (hardness, sub,
+    # bass, loudness, brightness). Sustained change scores; slice-to-slice
+    # jitter averages out. That is what lets it catch quiet entrances (bass
+    # arriving under a steady melody, the sub floor leaving) that v1's
+    # loudness-driven novelty missed, and what stops single drops being
+    # split by their own internal hits.
+    sub_n, bass_n, loud_n, bright_n = norm(sub_s), norm(bass_s), norm(rms_s), norm(cent_s)
+    F = np.stack([hardness, sub_n, bass_n, loud_n, bright_n], axis=1)
+    wts = np.array([1.0, 0.9, 0.7, 0.6, 0.5])
+    W = 8  # slices, about 4s each side
+    nov = np.zeros(len(F))
+    for i in range(len(F)):
+        a, b = F[max(0, i - W):i], F[i:i + W]
+        if len(a) and len(b):
+            nov[i] = float(np.sqrt(np.sum(wts * (a.mean(axis=0) - b.mean(axis=0)) ** 2)))
+    med = float(np.median(nov))
+    mad = float(np.median(np.abs(nov - med))) + 1e-9
+    thresh = max(0.35, med + 2.5 * mad)
     cand = []
-    for i in range(2, len(novelty) - 2):
-        if novelty[i] == max(novelty[max(0, i - 4): i + 5]) and novelty[i] > thresh:
-            if not cand or t_s[i] - cand[-1] > 8:
-                cand.append(float(t_s[i]))
-    sections = [0.0] + cand + [round(duration, 1)]
+    for i in range(2, len(nov) - 2):
+        if nov[i] == nov[max(0, i - 4):i + 5].max() and nov[i] > thresh:
+            t = float(t_s[i])
+            if cand and t - cand[-1][0] < 5:  # too close: keep the stronger
+                if nov[i] > cand[-1][1]:
+                    cand[-1] = (t, float(nov[i]))
+            else:
+                cand.append((t, float(nov[i])))
+    # Merge pass: drop boundaries that would leave a segment shorter than
+    # ~5s, keeping the stronger boundary. A boundary that does not separate
+    # two real stretches of music is not a section change.
+    bounds = [t for t, _ in cand]
+    nv = {t: v for t, v in cand}
+    changed = True
+    while changed:
+        changed = False
+        edges = [0.0] + bounds + [duration]
+        for j in range(len(bounds)):
+            if edges[j + 1] - edges[j] < 5 or edges[j + 2] - edges[j + 1] < 5:
+                bounds.pop(j)
+                changed = True
+                break
+    sections = [0.0] + bounds + [round(duration, 1)]
 
     top_idx = np.argsort(hardness)[::-1]
     top, used = [], []

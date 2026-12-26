@@ -21,3 +21,39 @@ breakdown 20-26s, harder drop 26-40s. Curve read back exactly: 0.00 intro,
 Section boundaries are approximate: caught 19.7s (true 20), missed the
 quiet 8s entrance, split the final drop twice. Refinement is the
 "add details" pass, per the build order: first working signal, then resolution.
+
+## v2 — the resolution pass (2026-12-26)
+
+Section detection rebuilt. v1 scored novelty from slice-to-slice jumps in
+hardness and brightness, which jitter inside a loud section swamped: quiet
+entrances were missed and single drops were split by their own hits.
+
+v2 compares the mean channel levels (hardness, sub, bass, loudness,
+brightness) of the ~4s before and after each slice. Sustained change scores,
+jitter averages out. A merge pass then drops any boundary that would leave
+a segment under ~5s, keeping the stronger one.
+
+Verified before/after, same files:
+
+- **Synthetic test track** (true boundaries 8s, 20s, 26s): v1 found
+  [19.7, 28.1, 36.9] — one approximate, one late, one phantom inside the
+  final drop, and the 8s entrance missed entirely. **v2: [8.1, 20.2, 26.2].
+  All three true boundaries, no extras.**
+- **Discoverycore1.wav** (Maverick's track; the audible change is the floor
+  dropping out at ~7.6s): v1 [2.5] was the loudest slice, not a change.
+  **v2: [7.6], exact.**
+- **Foreign prod lovebites** (ground truth from the v1 slice data: bright
+  intro alone 0–14s, bass creeps 14–27s, sub lands 27.1s, floor leaves
+  ~89s): v1 caught only the drop. **v2: [14.1, 27.6, 42.0, 53.6, 69.4,
+  81.0, 88.4]** — the quiet entrance and the outro are caught; the middle
+  boundaries sit where v1 also fired (42.9, 51.3, 70.3, 78.7), so two
+  independent detectors agree they are real internal changes.
+- **lovbug, "The Beginning"** (16:51, no ground truth): v1 listed 37
+  sections, v2 lists 30, and v2's cluster where the hardness curve says
+  the architecture is: build 266–337s, first crest 439–528s, second range
+  845–938s. The early boundaries (10–194s) are timbre-level changes in the
+  quiet head, detected but unverified. That is the honest edge of v2.
+
+Still known-weak, unchanged from v1: the tempo estimator. It has read
+143.6 BPM on tracks of differing true tempo (the 140 BPM test track
+included). Do not trust the BPM figure until that layer is rebuilt.
