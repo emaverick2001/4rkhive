@@ -66,6 +66,13 @@ inconclusive). Any change to a method or a tool must be checked
 against the whole set and must not regress a graded row. The table
 outranks the intuition of whoever is editing, including the authors.
 
+Caution: a young table grades weakly. A calibration set with few
+graded entries cannot support strong critique; the system's judgment
+is only as sharp as the graded data behind it. Until the table
+grows, treat critiques as candidates, not verdicts, and say so when
+it matters. The remedy is never a cleverer argument. It is more
+graded data points.
+
 ## The council format
 
 For hard questions, run a seminar instead of a single take: several

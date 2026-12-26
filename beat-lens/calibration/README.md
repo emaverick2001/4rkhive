@@ -16,6 +16,15 @@ slice-level fact. A change that fixes one track and breaks a verified row
 does not ship. The table outranks the intuition of whoever is editing,
 including the authors.
 
+## Caution: the table is young
+
+Four rows is a beginning, not a basis for strong claims. The
+detector's critique, and any agent's critique built on this table, is
+only as sharp as the graded data behind it. With this few data
+points, treat every grading as provisional: the table catches
+regressions on what it covers and is blind to everything it does not.
+Critique potential grows one way only, more graded rows.
+
 ## The rows
 
 Four rows ship with the tool, all produced and graded on 2026-12-26.
