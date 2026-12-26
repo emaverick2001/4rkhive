@@ -26,3 +26,17 @@ How to read the two imperfect rows, honestly:
   recall zero. The detector found no boundary at the composed 6.86s
   change. This row is the regression test for the short-form mode
   whenever it gets built.
+
+## Second opinion trial: all-in-one, blocked at install (2026-12-26)
+
+The plan was a rival section detector (mir-aidj/all-in-one, MIT)
+graded by this same table. It did not run. Four install attempts,
+three distinct causes: a network cut mid-download, pip's temp space
+(a 512 MB /tmp against a multi-GB PyTorch pull, fixed by redirecting
+TMPDIR), and finally the hard wall: allin1 imports madmom at load
+time, and madmom 0.16.1's C extensions do not build on Python 3.12,
+the only interpreter on this machine. Verdict: trial parked, not
+failed on merit. Resume routes, in order: a Python 3.11 venv for
+allin1, or BeatNet (no madmom dependency) as a tempo-only second
+opinion. Until one lands, the v2 detector's scores above stand alone
+and are labelled as single-detector numbers wherever they are cited.
