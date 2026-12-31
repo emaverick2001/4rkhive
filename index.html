@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>4rkhive Museum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --bg:#050705;
+        --bg2:#090c09;
+        --panel:#0b0f0b;
+        --panel2:#0e130e;
+        --line:rgba(163,255,90,.16);
+        --line-strong:rgba(163,255,90,.38);
+        --green:#9dff3c;
+        --green-dim:#6fbf2a;
+        --green-soft:#c8ff9a;
+        --cyan:#3df5e0;
+        --alert:#ff4655;
+        --ink:#eef3e8;
+        --muted:#9aa695;
+        --faint:#6b7568;
+        --serif:"Libre Caslon Text", Georgia, serif;
+        --sans:"IBM Plex Sans", system-ui, -apple-system, sans-serif;
+        --mono:"IBM Plex Mono", ui-monospace, monospace;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        background:
+          radial-gradient(1100px 480px at 50% -120px, rgba(157,255,60,.08), transparent 62%),
+          linear-gradient(rgba(163,255,90,.033) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(163,255,90,.033) 1px, transparent 1px),
+          linear-gradient(180deg, var(--bg2), var(--bg) 420px);
+        background-size:auto, 46px 46px, 46px 46px, auto;
+        color:var(--ink);
+        font-family:var(--sans);
+        font-weight:300;
+        line-height:1.6;
+        -webkit-font-smoothing:antialiased;
+      }
+      a{color:inherit}
+      ::selection{background:var(--green); color:#0a0f05}
+
+      .wrap{max-width:1160px; margin:0 auto; padding:0 20px}
+
+      /* ---------- Lobby header ---------- */
+      .lobby{position:relative; padding:64px 0 8px; overflow:hidden}
+      .cones{position:absolute; inset:0; pointer-events:none; opacity:.85}
+      .cones i{position:absolute; top:-40px; width:340px; height:430px;
+        background:linear-gradient(180deg, rgba(190,255,120,.10), rgba(190,255,120,0) 78%);
+        clip-path:polygon(42% 0, 58% 0, 100% 100%, 0 100%);}
+      .cones i:nth-child(1){left:6%}
+      .cones i:nth-child(2){left:50%; transform:translateX(-50%); width:420px}
+      .cones i:nth-child(3){right:6%}
+      @media (max-width:700px){ .cones i:nth-child(1), .cones i:nth-child(3){display:none} }
+
+      .lobby-inner{position:relative; text-align:center}
+      .hall-mark{
+        font-family:var(--mono); font-size:.72rem; letter-spacing:.42em;
+        color:var(--green); text-transform:uppercase; margin:0 0 22px;
+      }
+      h1.wordmark{
+        font-family:var(--serif); font-weight:700;
+        font-size:clamp(3.4rem, 11vw, 7.5rem);
+        line-height:.95; letter-spacing:.045em; margin:0;
+        color:var(--ink);
+      }
+      h1.wordmark .rk{color:var(--green)}
+      .identity{
+        font-family:var(--serif); font-style:italic;
+        font-size:clamp(1.15rem, 3.4vw, 1.55rem);
+        color:var(--green-soft); margin:26px auto 0; max-width:640px; line-height:1.45;
+      }
+      .invite{color:var(--muted); max-width:520px; margin:16px auto 0; font-size:1rem}
+      .floor-nav{
+        display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:38px 0 6px;
+      }
+      .floor-nav a{
+        font-family:var(--mono); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase;
+        text-decoration:none; color:var(--ink);
+        border:1px solid var(--line); border-radius:999px;
+        padding:12px 20px; min-height:44px; display:inline-flex; align-items:center;
+        background:rgba(11,15,11,.6);
+      }
+      .floor-nav a:hover, .floor-nav a:focus-visible{border-color:var(--line-strong); color:var(--green-soft)}
+      .floor-line{height:1px; margin:44px auto 0; max-width:860px;
+        background:linear-gradient(90deg, transparent, var(--line-strong), transparent)}
+
+      /* ---------- Section heads ---------- */
+      section{padding:56px 0 8px}
+      .sec-head{display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; margin-bottom:8px}
+      .sec-head h2{font-family:var(--serif); font-weight:700; font-size:clamp(1.7rem,4.5vw,2.4rem); margin:0; line-height:1.15}
+      .sec-head .tag{font-family:var(--mono); font-size:.72rem; letter-spacing:.3em; text-transform:uppercase; color:var(--green)}
+      .sec-sub{color:var(--muted); margin:6px 0 30px; max-width:620px}
+
+      /* ---------- Lead exhibits ---------- */
+      .lead-grid{display:grid; grid-template-columns:1fr; gap:22px}
+      @media (min-width:880px){ .lead-grid{grid-template-columns:repeat(3,1fr)} }
+      .exhibit{
+        background:linear-gradient(180deg, var(--panel2), var(--panel));
+        border:1px solid var(--line); border-radius:18px; overflow:hidden;
+        display:flex; flex-direction:column;
+      }
+      .exhibit .glass{
+        position:relative; padding:30px 22px 10px; min-height:196px;
+        display:flex; align-items:center; justify-content:center;
+        background:
+          radial-gradient(240px 150px at 50% 0%, rgba(190,255,120,.13), transparent 70%),
+          linear-gradient(180deg, #0d120d, #090c09);
+        border-bottom:1px solid var(--line);
+      }
+      .exhibit .glass svg{width:100%; max-width:250px; height:auto; display:block}
+      .exhibit .room-no{
+        position:absolute; top:14px; left:16px;
+        font-family:var(--mono); font-size:.7rem; letter-spacing:.28em; color:var(--faint);
+      }
+      .exhibit .body{padding:24px 24px 26px; display:flex; flex-direction:column; flex:1}
+      .exhibit h3{font-family:var(--serif); font-weight:700; font-size:1.45rem; line-height:1.25; margin:0 0 14px}
+      .proves{
+        border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+        padding:12px 0; margin:0 0 14px;
+      }
+      .proves .k{display:block; font-family:var(--mono); font-size:.66rem; letter-spacing:.3em; text-transform:uppercase; color:var(--green); margin-bottom:5px}
+      .proves p{margin:0; font-size:.98rem; color:var(--green-soft); font-weight:400; line-height:1.5}
+      .exhibit .desc{color:var(--muted); font-size:.95rem; margin:0; flex:1}
+
+      /* ---------- Profile ---------- */
+      .profile-card{
+        background:linear-gradient(180deg, var(--panel2), var(--panel));
+        border:1px solid var(--line); border-radius:18px;
+        padding:30px 28px 28px;
+      }
+      .profile-frame{
+        font-family:var(--serif); font-style:italic;
+        font-size:clamp(1.08rem, 2.8vw, 1.35rem); line-height:1.5;
+        color:var(--green-soft); margin:0 0 18px; max-width:680px;
+      }
+      .profile-name{
+        font-family:var(--serif); font-weight:700;
+        font-size:clamp(2rem, 5.5vw, 2.9rem); line-height:1.1; margin:0;
+      }
+      .profile-identity{
+        font-family:var(--serif); font-style:italic;
+        color:var(--green-soft); font-size:1.08rem; margin:10px 0 0; line-height:1.5;
+      }
+      .profile-bg{color:var(--muted); margin:14px 0 0; max-width:680px; font-size:.98rem}
+      .profile-grid{display:grid; grid-template-columns:1fr; gap:26px; margin-top:26px; padding-top:22px; border-top:1px solid var(--line)}
+      @media (min-width:760px){ .profile-grid{grid-template-columns:1fr 1fr} }
+      .profile-col .k{display:block; font-family:var(--mono); font-size:.66rem; letter-spacing:.3em; text-transform:uppercase; color:var(--green); margin-bottom:12px}
+      .profile-col ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px}
+      .profile-col li{color:var(--muted); font-size:.95rem; line-height:1.55}
+      .profile-col li strong{display:block; color:var(--ink); font-weight:500; font-size:1rem}
+
+      /* ---------- Support wing ---------- */
+      .wing-grid{display:grid; grid-template-columns:1fr; gap:14px}
+      @media (min-width:640px){ .wing-grid{grid-template-columns:1fr 1fr} }
+      @media (min-width:960px){ .wing-grid{grid-template-columns:repeat(3,1fr)} }
+      .wing-card{
+        background:var(--panel); border:1px solid var(--line); border-radius:14px;
+        padding:22px; display:flex; flex-direction:column; gap:8px;
+      }
+      .wing-card h3{font-family:var(--serif); font-weight:700; font-size:1.12rem; line-height:1.3; margin:0}
+      .wing-card p{color:var(--muted); font-size:.92rem; margin:0; flex:1}
+      .wing-card .proves{border:none; padding:0; margin:0}
+      .wing-card .proves p{color:var(--green-soft); font-size:.92rem; font-weight:400}
+      .wing-card .research-note{
+        font-family:var(--mono); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--faint);
+        padding:10px 0 2px;
+      }
+
+      /* ---------- Archive line ---------- */
+      .archive{
+        margin-top:56px; padding:0 0 4px; text-align:center;
+      }
+      .archive p{margin:0; color:var(--faint); font-size:.82rem}
+      .archive p span{white-space:nowrap}
+      .archive .dot{color:var(--green-dim); padding:0 .45em}
+
+      /* ---------- Connect ---------- */
+      .doors{display:grid; grid-template-columns:1fr; gap:14px}
+      @media (min-width:760px){ .doors{grid-template-columns:repeat(3,1fr)} }
+      .door{
+        display:flex; align-items:center; justify-content:space-between; gap:14px;
+        text-decoration:none; border:1px solid var(--line); border-radius:14px;
+        background:linear-gradient(180deg, var(--panel2), var(--panel));
+        padding:24px 22px; min-height:84px;
+      }
+      .door:hover, .door:focus-visible{border-color:var(--line-strong)}
+      .door .name{font-family:var(--serif); font-weight:700; font-size:1.3rem}
+      .door .sub{display:block; font-family:var(--mono); font-size:.7rem; letter-spacing:.22em; text-transform:uppercase; color:var(--faint); margin-top:4px}
+      .door .arr{font-size:1.35rem; color:var(--green); flex:none}
+      .tutoring{
+        margin:22px 0 0; text-align:center; color:var(--muted); font-size:.98rem;
+        border:1px dashed var(--line-strong); border-radius:14px; padding:20px 18px;
+      }
+      .tutoring strong{color:var(--green-soft); font-weight:500}
+      footer{padding:44px 0 30px; text-align:center}
+      footer p{font-family:var(--mono); font-size:.7rem; letter-spacing:.3em; text-transform:uppercase; color:var(--faint); margin:0}
+
+      /* ---------- Alien engineering / techno-wizard layer ---------- */
+      main{position:relative; z-index:1}
+      .lobby{z-index:1}
+      .lobby-inner{z-index:2}
+
+      /* ambient field: canvas, energy blobs, floating signals */
+      .ambient{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none}
+      #field{position:absolute; inset:0; width:100%; height:100%; display:block}
+      .blob{position:absolute; border-radius:50%; filter:blur(46px); pointer-events:none;
+        background:radial-gradient(circle, rgba(126,232,44,.20), rgba(126,232,44,0) 65%);
+        animation:blobPulse 12s ease-in-out infinite alternate}
+      .blob.b1{width:540px; height:540px; left:-150px; top:6%}
+      .blob.b2{width:470px; height:470px; right:-130px; bottom:4%; animation-delay:-6s}
+      @keyframes blobPulse{from{opacity:.45}to{opacity:.95}}
+
+      .glyph{position:absolute; font-family:var(--mono); color:var(--green); line-height:1;
+        animation:drift ease-in-out infinite alternate; will-change:transform}
+      .qtag{position:absolute; font-family:var(--mono); font-size:.62rem; letter-spacing:.06em;
+        color:var(--green-soft); border:1px solid rgba(163,255,90,.35); border-radius:4px; padding:2px 5px;
+        animation:drift ease-in-out infinite alternate; will-change:transform}
+      @keyframes drift{from{transform:translate(0,0)} to{transform:translate(var(--dx,0px), var(--dy,0px))}}
+
+      #tess{position:absolute; width:168px; height:168px; right:3.5%; top:14%; opacity:.38}
+      .x-line{stroke:rgba(157,255,60,.55); stroke-width:1}
+      .x-dot{fill:rgba(200,255,154,.9)}
+      .orbit{position:absolute; opacity:.30}
+      .orbit ellipse{fill:none; stroke:rgba(163,255,90,.5); stroke-width:1}
+      .orbit .nuc{fill:var(--green)}
+      .orbit .edot{fill:var(--green-soft)}
+      .orbit .orings{transform-box:fill-box; transform-origin:center; animation:spin 44s linear infinite}
+      .orbit.o1{left:3%; top:36%; width:108px; height:108px}
+      .orbit.o2{right:4.5%; bottom:7%; width:82px; height:82px}
+      .orbit.o2 .orings{animation-duration:58s; animation-direction:reverse}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      @media (max-width:700px){ #tess{display:none} .orbit.o2{display:none} }
+
+      /* scanline texture */
+      .scanlines{position:fixed; inset:0; z-index:80; pointer-events:none; opacity:.45;
+        background:repeating-linear-gradient(0deg, rgba(0,0,0,.17) 0 1px, transparent 1px 3px)}
+      .scanlines::after{content:""; position:absolute; left:0; right:0; top:-140px; height:140px;
+        background:linear-gradient(180deg, transparent, rgba(157,255,60,.05), transparent);
+        animation:scanBand 9.5s linear infinite}
+      @keyframes scanBand{to{transform:translateY(125vh)}}
+
+      /* lobby centerpiece: sigil schematic + torus */
+      .sigil-wrap{position:absolute; left:50%; top:45%; width:min(620px, 96vw); aspect-ratio:1/1;
+        transform:translate(-50%,-50%); pointer-events:none}
+      .sigil-wrap::before{content:""; position:absolute; left:50%; top:50%; width:56%; height:56%;
+        transform:translate(-50%,-50%); border-radius:50%;
+        background:radial-gradient(circle, rgba(140,255,60,.15), transparent 65%);
+        animation:blobPulse 10s ease-in-out infinite alternate}
+      #sigil{position:absolute; inset:0; width:100%; height:100%; animation:spin 170s linear infinite}
+      #torus-main{position:absolute; left:50%; top:50%; width:60%; height:60%; transform:translate(-50%,-50%)}
+      .s-ring{fill:none; stroke:rgba(163,255,90,.38); stroke-width:1.2}
+      .s-thin{fill:none; stroke:rgba(163,255,90,.20); stroke-width:1}
+      .s-ring.dash-lg{stroke-dasharray:26 14}
+      .s-ring.dash, .s-thin.dash{stroke-dasharray:3 7}
+      .s-tick{stroke:rgba(163,255,90,.40); stroke-width:1.4}
+      .s-glyph{fill:rgba(205,255,160,.68); font-family:var(--mono); font-size:16px; text-anchor:middle; dominant-baseline:central}
+      .s-beams line{stroke:rgba(163,255,90,.12); stroke-width:1}
+      .s-trace{fill:none; stroke:rgba(163,255,90,.34); stroke-width:1.2}
+      .s-via{fill:#0a0f05; stroke:rgba(157,255,60,.65); stroke-width:1.2}
+      .s-tri{fill:none; stroke:rgba(163,255,90,.30); stroke-width:1}
+      .s-core{fill:var(--green)}
+      .t-line{fill:none; stroke:rgba(157,255,60,.50); stroke-width:1.1}
+      .t-node{fill:#d6ffa8}
+      #torus-mini .t-line{stroke:rgba(157,255,60,.62); stroke-width:2.4}
+
+      /* wordmark glitch: brief RGB-split shiver on a long cycle */
+      h1.wordmark{position:relative; text-shadow:0 0 30px rgba(157,255,60,.14)}
+      h1.wordmark .rk{text-shadow:0 0 20px rgba(157,255,60,.5)}
+      h1.wordmark::before, h1.wordmark::after{
+        content:attr(data-text); position:absolute; left:0; right:0; top:0;
+        text-align:center; opacity:0; pointer-events:none}
+      h1.wordmark::before{color:var(--cyan); animation:gl1 7s steps(1,end) infinite}
+      h1.wordmark::after{color:var(--alert); animation:gl2 7s steps(1,end) infinite}
+      @keyframes gl1{
+        0%, 90.9%, 93.6%, 100%{opacity:0; transform:translate(0,0); clip-path:inset(0 0 0 0)}
+        91%{opacity:.85; transform:translate(-5px,0); clip-path:inset(10% 0 60% 0)}
+        91.8%{opacity:.85; transform:translate(4px,0); clip-path:inset(58% 0 12% 0)}
+        92.7%{opacity:.85; transform:translate(-3px,0); clip-path:inset(36% 0 38% 0)}
+      }
+      @keyframes gl2{
+        0%, 90.9%, 93.6%, 100%{opacity:0; transform:translate(0,0); clip-path:inset(0 0 0 0)}
+        91%{opacity:.7; transform:translate(5px,0); clip-path:inset(52% 0 20% 0)}
+        91.8%{opacity:.7; transform:translate(-4px,0); clip-path:inset(6% 0 72% 0)}
+        92.7%{opacity:.7; transform:translate(3px,0); clip-path:inset(70% 0 4% 0)}
+      }
+
+      /* translucent hull panels, corner brackets, traces */
+      .exhibit{background:linear-gradient(180deg, rgba(20,28,18,.88), rgba(8,12,8,.93)); position:relative}
+      .profile-card{background:linear-gradient(180deg, rgba(20,28,18,.88), rgba(8,12,8,.93)); position:relative; overflow:hidden}
+      .wing-card{background:rgba(10,14,10,.86); position:relative}
+      .door{background:linear-gradient(180deg, rgba(20,28,18,.88), rgba(8,12,8,.93))}
+      .exhibit:hover{box-shadow:0 0 26px rgba(157,255,60,.09)}
+      .door:hover{box-shadow:0 0 20px rgba(157,255,60,.10)}
+      .exhibit::before, .exhibit::after, .profile-card::before, .profile-card::after{
+        content:""; position:absolute; width:15px; height:15px; z-index:3; pointer-events:none; opacity:.7;
+        border:0 solid var(--green)}
+      .exhibit::before, .profile-card::before{top:6px; left:6px; border-top-width:1.5px; border-left-width:1.5px}
+      .exhibit::after, .profile-card::after{bottom:6px; right:6px; border-bottom-width:1.5px; border-right-width:1.5px}
+      .wing-card::before{content:""; position:absolute; top:-1px; left:22px; right:22px; height:1px;
+        background:linear-gradient(90deg, transparent, rgba(163,255,90,.4), transparent)}
+      .exhibit .glass{background:
+        radial-gradient(240px 150px at 50% 0%, rgba(190,255,120,.15), transparent 70%),
+        radial-gradient(190px 130px at 50% 118%, rgba(157,255,60,.08), transparent 70%),
+        linear-gradient(180deg, rgba(13,18,13,.92), rgba(9,12,9,.94))}
+      .exhibit .glass::after{content:""; position:absolute; left:50%; top:48%; width:200px; height:200px;
+        transform:translate(-50%,-50%); border-radius:50%; pointer-events:none;
+        background:radial-gradient(circle, rgba(157,255,60,.13), transparent 65%);
+        animation:blobPulse 9s ease-in-out infinite alternate}
+      .lead-grid .exhibit:nth-child(2) .glass::after{animation-delay:-3s}
+      .lead-grid .exhibit:nth-child(3) .glass::after{animation-delay:-6s}
+      .exhibit .glass svg{position:relative; z-index:1}
+      .exhibit .room-no{z-index:1}
+      .exhibit .glass svg.torus-mini{position:absolute; z-index:1; right:8px; top:10px; width:84px; height:84px; max-width:none; opacity:.8}
+
+      /* exhibit titles: glitch shiver on hover */
+      @keyframes titleGlitch{
+        0%{transform:translate(0,0); text-shadow:none}
+        22%{transform:translate(-2px,0); text-shadow:2px 0 rgba(255,70,85,.7), -2px 0 rgba(61,245,224,.7)}
+        48%{transform:translate(2px,1px); text-shadow:-3px 0 rgba(255,70,85,.55), 3px 0 rgba(61,245,224,.55)}
+        74%{transform:translate(-1px,0); text-shadow:1px 0 rgba(255,70,85,.45), -1px 0 rgba(61,245,224,.45)}
+        100%{transform:translate(0,0); text-shadow:none}
+      }
+      .exhibit:hover h3, .exhibit:focus-within h3, .wing-card:hover h3{animation:titleGlitch .34s steps(2,end) 1}
+
+      /* staff-thin vertical light beams between floors */
+      .beam{width:2px; height:74px; margin:30px auto 0; position:relative;
+        background:linear-gradient(180deg, transparent, rgba(157,255,60,.75) 38%, rgba(220,255,180,.95) 50%, rgba(157,255,60,.75) 62%, transparent);
+        box-shadow:0 0 14px rgba(157,255,60,.45); animation:beamPulse 6.5s ease-in-out infinite alternate}
+      .beam::after{content:""; position:absolute; left:50%; top:50%; width:7px; height:7px; margin:-3.5px 0 0 -3.5px;
+        border-radius:50%; background:var(--green-soft); box-shadow:0 0 10px rgba(157,255,60,.9)}
+      @keyframes beamPulse{from{opacity:.55}to{opacity:1}}
+
+      /* small sigil schematic in the profile card corner */
+      .sigil-mini{position:absolute; top:-36px; right:-26px; width:150px; height:150px; opacity:.20;
+        pointer-events:none; animation:spin 90s linear infinite}
+      .sm-ring{fill:none; stroke:rgba(163,255,90,.7); stroke-width:1}
+      .sm-ring.dash{stroke-dasharray:3 6}
+      .sm-tri{fill:none; stroke:rgba(163,255,90,.55); stroke-width:1}
+      .sm-core{fill:var(--green)}
+
+      /* ---------- 3D / physics / interaction upgrade ---------- */
+      .plane{position:absolute; inset:0; pointer-events:none; will-change:transform}
+      .plane-far{z-index:0}
+      .plane-mid{z-index:1}
+      #field{position:absolute; inset:0; z-index:2}
+      .glyph, .qtag{animation:none !important; will-change:transform; left:0; top:0}
+      #tess{pointer-events:auto; cursor:grab; touch-action:none}
+      #tess:active{cursor:grabbing}
+      .x-shadow{stroke:rgba(20,40,10,.55); stroke-width:3; stroke-linecap:round; opacity:.35; filter:blur(2px)}
+      .sigil-wrap{pointer-events:none}
+      #torus-main{pointer-events:auto; cursor:grab; touch-action:none}
+      #torus-main:active{cursor:grabbing}
+      .lead-grid{perspective:1400px; perspective-origin:50% 40%}
+      .wing-grid{perspective:1200px}
+      .exhibit{transform-style:preserve-3d; will-change:transform}
+      .wing-card, .profile-card{transform-style:preserve-3d; will-change:transform}
+      .exhibit .glare, .wing-card .glare, .profile-card .glare{
+        content:""; position:absolute; inset:0; z-index:4; pointer-events:none; border-radius:inherit;
+        background:radial-gradient(420px 300px at var(--gx,50%) var(--gy,50%), rgba(220,255,180,.16), rgba(157,255,60,.05) 42%, transparent 68%);
+        opacity:var(--go,0); transition:opacity .35s ease; mix-blend-mode:screen}
+      .exhibit .glass{transform:translateZ(18px)}
+      .exhibit .body{transform:translateZ(10px)}
+      .door{transform-style:preserve-3d}
+      .lobby{perspective:1200px}
+      .lobby-inner{transform-style:preserve-3d}
+      @media (max-width:700px){ .lead-grid{perspective:900px} }
+
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .ambient *, .sigil-wrap *, .scanlines::after,
+        .exhibit .glass::after, .beam, .sigil-mini,
+        h1.wordmark::before, h1.wordmark::after{animation:none !important}
+        .exhibit, .wing-card, .profile-card{transform:none !important}
+        .exhibit .glare, .wing-card .glare, .profile-card .glare{display:none !important}
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ======= AMBIENT FIELD (decorative) ======= -->
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="ambient" id="ambient" aria-hidden="true">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="plane plane-far" id="plane-far"></div>
+      <div class="plane plane-mid" id="plane-mid">
+      <svg id="tess" viewBox="-60 -60 120 120"></svg>
+      <svg class="orbit o1" viewBox="-50 -50 100 100"><circle class="nuc" r="3.4"/><g class="orings"><ellipse rx="44" ry="17"/><ellipse rx="44" ry="17" transform="rotate(60)"/><ellipse rx="44" ry="17" transform="rotate(120)"/><circle class="edot" cx="44" cy="0" r="2.4"/></g></svg>
+      <svg class="orbit o2" viewBox="-50 -50 100 100"><circle class="nuc" r="3.4"/><g class="orings"><ellipse rx="44" ry="17"/><ellipse rx="44" ry="17" transform="rotate(60)"/><ellipse rx="44" ry="17" transform="rotate(120)"/><circle class="edot" cx="44" cy="0" r="2.4"/></g></svg>
+      </div>
+      <canvas id="field"></canvas>
+    </div>
+
+    <!-- ======= LOBBY ======= -->
+    <header class="lobby">
+      <div class="cones" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="sigil-wrap" aria-hidden="true">
+        <svg id="sigil" viewBox="-300 -300 600 600">
+          <circle class="s-ring dash-lg" r="292"/>
+          <circle class="s-thin" r="276"/>
+          <g id="sigil-ticks"></g>
+          <g id="sigil-glyphs"></g>
+          <circle class="s-ring" r="224"/>
+          <circle class="s-thin dash" r="214"/>
+          <g class="s-beams">
+            <line x1="224" y1="0" x2="0" y2="0"/><line x1="158" y1="158" x2="0" y2="0"/>
+            <line x1="0" y1="224" x2="0" y2="0"/><line x1="-158" y1="158" x2="0" y2="0"/>
+            <line x1="-224" y1="0" x2="0" y2="0"/><line x1="-158" y1="-158" x2="0" y2="0"/>
+            <line x1="0" y1="-224" x2="0" y2="0"/><line x1="158" y1="-158" x2="0" y2="0"/>
+          </g>
+          <path class="s-trace" d="M224 -80 H152 L112 -40 H66"/><circle class="s-via" cx="66" cy="-40" r="3.6"/>
+          <path class="s-trace" d="M-224 62 H-162 L-120 104 H-60"/><circle class="s-via" cx="-60" cy="104" r="3.6"/>
+          <path class="s-trace" d="M224 122 H172 L134 84"/><circle class="s-via" cx="134" cy="84" r="3.6"/>
+          <path class="s-trace" d="M-224 -142 H-178 L-142 -106"/><circle class="s-via" cx="-142" cy="-106" r="3.6"/>
+          <path class="s-trace" d="M62 224 V164 L102 124"/><circle class="s-via" cx="102" cy="124" r="3.6"/>
+          <path class="s-trace" d="M-84 -224 V-170 L-46 -132"/><circle class="s-via" cx="-46" cy="-132" r="3.6"/>
+          <circle class="s-thin" r="150"/>
+          <circle class="s-ring dash" r="118"/>
+          <polygon class="s-tri" points="0,-118 102,59 -102,59"/>
+          <polygon class="s-tri" points="0,118 102,-59 -102,-59"/>
+          <circle class="s-core" r="5"/>
+        </svg>
+        <svg id="torus-main" viewBox="-120 -120 240 240"></svg>
+      </div>
+      <div class="wrap lobby-inner">
+        <p class="hall-mark">The Museum Lobby</p>
+        <h1 class="wordmark" data-text="4RKHIVE">4<span class="rk">RK</span>HIVE</h1>
+        <p class="identity">Audio Digital Signal Processing Engineer<br />Music Wizard</p>
+        <p class="invite">Walk the exhibits.</p>
+        <nav class="floor-nav" aria-label="Floor plan">
+          <a href="#profile">Profile</a>
+          <a href="#lead">Lead Exhibits</a>
+          <a href="#wing">Support Wing</a>
+          <a href="#connect">Connect</a>
+        </nav>
+        <div class="floor-line" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+      <!-- ======= PROFILE ======= -->
+      <section id="profile" aria-labelledby="profile-h">
+        <div class="sec-head">
+          <span class="tag">The Person</span>
+          <h2 id="profile-h">The Soul in the Shell</h2>
+        </div>
+        <p class="sec-sub">The name behind the museum, and the record that goes with it.</p>
+
+        <div class="profile-card">
+          <svg class="sigil-mini" viewBox="-60 -60 120 120" aria-hidden="true">
+            <circle class="sm-ring dash" r="54"/>
+            <circle class="sm-ring" r="42"/>
+            <polygon class="sm-tri" points="0,-42 36,21 -36,21"/>
+            <polygon class="sm-tri" points="0,42 36,-21 -36,-21"/>
+            <circle class="sm-core" r="4"/>
+          </svg>
+          <p class="profile-frame">Arkhive is the shell name, the vessel. Maverick is the soul inside it.</p>
+          <h3 class="profile-name">Maverick Espinosa</h3>
+          <p class="profile-identity">Audio Digital Signal Processing Engineer<br />Music Wizard</p>
+          <p class="profile-bg">Background in AI/ML and data engineering, LLM evaluation systems, research data pipelines, and interactive systems.</p>
+
+          <div class="profile-grid">
+            <div class="profile-col">
+              <span class="k">Schooling &amp; Degrees</span>
+              <ul>
+                <li><strong>M.S. in Computer Science</strong>University of Illinois Urbana-Champaign, 2026. GPA 3.91/4.0.</li>
+                <li><strong>B.S. in Computer Science</strong>Johns Hopkins University. GPA 3.56/4.0.</li>
+              </ul>
+            </div>
+            <div class="profile-col">
+              <span class="k">Prior Work</span>
+              <ul>
+                <li><strong>CTO</strong>PactSpace</li>
+                <li><strong>Software and Data Engineering</strong>Johns Hopkins Applied Physics Laboratory</li>
+                <li><strong>Data Engineering</strong>Johns Hopkins Center for Psychedelic and Consciousness Research</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="beam" aria-hidden="true"></div>
+
+      <!-- ======= LEAD EXHIBITS ======= -->
+      <section id="lead" aria-labelledby="lead-h">
+        <div class="sec-head">
+          <span class="tag">Floor One</span>
+          <h2 id="lead-h">Lead Exhibits</h2>
+        </div>
+        <p class="sec-sub">The three rooms that carry the most weight right now. Each one is a working system, not a rendering of one.</p>
+
+        <div class="lead-grid">
+
+          <article class="exhibit" data-slug="truth-mining-compass">
+            <div class="glass">
+              <span class="room-no">Room 01</span>
+              <svg viewBox="0 0 260 170" role="img" aria-label="A compass graph of connected nodes, some lit green">
+                <g stroke="rgba(163,255,90,.35)" stroke-width="1">
+                  <line x1="130" y1="82" x2="52" y2="38"/><line x1="130" y1="82" x2="208" y2="34"/>
+                  <line x1="130" y1="82" x2="66" y2="132"/><line x1="130" y1="82" x2="196" y2="128"/>
+                  <line x1="52" y1="38" x2="208" y2="34"/><line x1="66" y1="132" x2="196" y2="128"/>
+                  <line x1="52" y1="38" x2="66" y2="132"/><line x1="208" y1="34" x2="196" y2="128"/>
+                </g>
+                <g fill="#0b0f0b" stroke="#9dff3c" stroke-width="1.4">
+                  <circle cx="52" cy="38" r="9"/><circle cx="208" cy="34" r="9"/>
+                  <circle cx="66" cy="132" r="9"/><circle cx="196" cy="128" r="9"/>
+                </g>
+                <circle cx="130" cy="82" r="15" fill="#9dff3c"/>
+                <circle cx="130" cy="82" r="26" fill="none" stroke="rgba(157,255,60,.4)" stroke-width="1"/>
+                <circle cx="130" cy="82" r="38" fill="none" stroke="rgba(157,255,60,.18)" stroke-width="1"/>
+                <g fill="#9dff3c"><circle cx="52" cy="38" r="3.4"/><circle cx="196" cy="128" r="3.4"/></g>
+                <g fill="#3d5227"><circle cx="208" cy="34" r="3.4"/><circle cx="66" cy="132" r="3.4"/></g>
+              </svg>
+            </div>
+            <div class="body">
+              <h3>Truth Mining Compass</h3>
+              <div class="proves">
+                <span class="k">What this proves</span>
+                <p>He builds systems that mine truth and make it visible.</p>
+              </div>
+              <p class="desc">An interactive graph of researched truths across neuroscience, physics, math, music, and more, each claim graded by source and tested against lived experience. Follow the truth first, then the shared truth, then the personal one: the graph keeps that order visible, node by node.</p>
+            </div>
+          </article>
+
+          <article class="exhibit" data-slug="millennium-falcon-dashboard">
+            <div class="glass">
+              <span class="room-no">Room 02</span>
+              <svg viewBox="0 0 260 170" role="img" aria-label="A dashboard dial with a voice waveform running through it">
+                <circle cx="130" cy="88" r="58" fill="none" stroke="rgba(163,255,90,.3)" stroke-width="1.4"/>
+                <circle cx="130" cy="88" r="46" fill="none" stroke="rgba(163,255,90,.16)" stroke-width="1"/>
+                <path d="M 84 118 A 58 58 0 0 1 176 118" fill="none" stroke="#9dff3c" stroke-width="2.4"/>
+                <g stroke="#9dff3c" stroke-width="2.6" stroke-linecap="round">
+                  <line x1="98" y1="88" x2="98" y2="88"/><line x1="110" y1="76" x2="110" y2="100"/>
+                  <line x1="122" y1="66" x2="122" y2="110"/><line x1="134" y1="72" x2="134" y2="104"/>
+                  <line x1="146" y1="80" x2="146" y2="96"/><line x1="158" y1="84" x2="158" y2="92"/>
+                </g>
+                <circle cx="130" cy="88" r="4" fill="#9dff3c"/>
+                <g fill="rgba(200,255,154,.85)" font-family="monospace" font-size="9">
+                  <text x="30" y="30">VOICE IN</text><text x="186" y="30">VOICE OUT</text>
+                  <text x="102" y="162">FLEET API · LIVE</text>
+                </g>
+                <g stroke="rgba(163,255,90,.5)" stroke-width="1">
+                  <line x1="62" y1="26" x2="88" y2="52"/><line x1="198" y1="26" x2="172" y2="52"/>
+                </g>
+              </svg>
+            </div>
+            <div class="body">
+              <h3>Tesla Jarvis / Millennium Falcon Dashboard</h3>
+              <div class="proves">
+                <span class="k">What this proves</span>
+                <p>End-to-end systems engineering with a real security model, built only from pieces he owns.</p>
+              </div>
+              <p class="desc">His AI fully integrated into his Tesla, running on his own free Fleet API developer app: keys on his own hardware, no paid wrappers, every command class gated by his approval.</p>
+            </div>
+          </article>
+
+          <article class="exhibit" data-slug="dj-mastery-guide">
+            <div class="glass">
+              <span class="room-no">Room 03</span>
+              <svg id="torus-mini" class="torus-mini" viewBox="-120 -120 240 240" aria-hidden="true"></svg>
+              <svg viewBox="0 0 260 170" role="img" aria-label="A DJ controller with two jog wheels and a grid of performance pads">
+                <rect x="26" y="34" width="208" height="104" rx="12" fill="none" stroke="rgba(163,255,90,.4)" stroke-width="1.4"/>
+                <circle cx="70" cy="80" r="26" fill="none" stroke="#9dff3c" stroke-width="1.6"/>
+                <circle cx="70" cy="80" r="7" fill="#9dff3c"/>
+                <circle cx="190" cy="80" r="26" fill="none" stroke="#9dff3c" stroke-width="1.6"/>
+                <circle cx="190" cy="80" r="7" fill="#9dff3c"/>
+                <g fill="#15240c" stroke="rgba(163,255,90,.55)" stroke-width="1">
+                  <rect x="106" y="52" width="15" height="15" rx="3"/><rect x="126" y="52" width="15" height="15" rx="3"/><rect x="146" y="52" width="15" height="15" rx="3"/>
+                  <rect x="106" y="72" width="15" height="15" rx="3"/><rect x="126" y="72" width="15" height="15" rx="3"/><rect x="146" y="72" width="15" height="15" rx="3"/>
+                </g>
+                <rect x="118" y="52" width="15" height="15" rx="3" fill="#9dff3c"/>
+                <rect x="126" y="72" width="15" height="15" rx="3" fill="#9dff3c" opacity=".65"/>
+                <line x1="118" y1="118" x2="142" y2="118" stroke="#9dff3c" stroke-width="2.4" stroke-linecap="round"/>
+                <text x="104" y="160" fill="rgba(200,255,154,.85)" font-family="monospace" font-size="9">XP · LIVED CLOSES ONLY</text>
+              </svg>
+            </div>
+            <div class="body">
+              <h3>DJ Mastery Guide</h3>
+              <div class="proves">
+                <span class="k">What this proves</span>
+                <p>Music technology built for other artists, teaching through craft.</p>
+              </div>
+              <p class="desc">An interactive mastery curriculum for the Pioneer DDJ-FLX4 in Rekordbox: bite-sized skill loops for every control, combination progressions, XP earned only on lived closes.</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <div class="beam" aria-hidden="true"></div>
+
+      <!-- ======= SUPPORT WING ======= -->
+      <section id="wing" aria-labelledby="wing-h">
+        <div class="sec-head">
+          <span class="tag">Floor Two</span>
+          <h2 id="wing-h">Support Wing</h2>
+        </div>
+        <p class="sec-sub">Smaller rooms, same standard: working tools, each one pointed at a real part of a life.</p>
+
+        <div class="wing-grid">
+          <article class="wing-card" data-slug="higher-dimensional-viewer">
+            <h3>Higher Dimensional Complex System Visualizer</h3>
+            <p>A rotating 4D projection viewer.</p>
+            <div class="proves">
+              <span class="k">What this proves</span>
+              <p>Abstract systems made graspable by putting them in motion.</p>
+            </div>
+          </article>
+
+          <article class="wing-card" data-slug="solution-space-atlas">
+            <h3>Solution Space Atlas</h3>
+            <p>Windowed solution space maps across music, color, chemistry, and more.</p>
+            <div class="proves">
+              <span class="k">What this proves</span>
+              <p>One way of seeing, carried across domains.</p>
+            </div>
+          </article>
+
+          <article class="wing-card" data-slug="vessel-tracker">
+            <h3>Vessel Tracker</h3>
+            <p>A workout tracker with a visual muscle map.</p>
+            <div class="proves">
+              <span class="k">What this proves</span>
+              <p>The same systems thinking, turned on the body.</p>
+            </div>
+          </article>
+
+          <article class="wing-card" data-slug="arkhive-system-map">
+            <h3>Arkhive System Map</h3>
+            <p>A visual map of his whole personal tooling system.</p>
+            <div class="proves">
+              <span class="k">What this proves</span>
+              <p>A personal tooling system treated as one system, not a pile of apps.</p>
+            </div>
+          </article>
+
+          <article class="wing-card" data-slug="symbiotic-swe">
+            <h3>Symbiotic-SWE</h3>
+            <p>A software repair and evaluation system: LLM-generated patches verified with program slicing, formal counterexample checks, and pytest evaluation on SWE-bench workflows.</p>
+            <div class="proves">
+              <span class="k">What this proves</span>
+              <p>AI that has to prove its fixes, not just propose them.</p>
+            </div>
+          </article>
+
+          <article class="wing-card">
+            <h3>Molecule Generation with RL</h3>
+            <p>Reinforcement learning for molecule generation, from his Johns Hopkins and UIUC research line.</p>
+            <span class="research-note">Research exhibit · Text only</span>
+          </article>
+        </div>
+      </section>
+
+      <div class="beam" aria-hidden="true"></div>
+
+      <!-- ======= CONNECT ======= -->
+      <section id="connect" aria-labelledby="connect-h">
+        <div class="sec-head">
+          <span class="tag">Exit</span>
+          <h2 id="connect-h">Connect</h2>
+        </div>
+        <p class="sec-sub">Pick the door that fits what you came for.</p>
+
+        <div class="doors">
+          <a class="door" href="https://github.com/emaverick2001" target="_blank" rel="noopener">
+            <span><span class="name">GitHub</span><span class="sub">Code &amp; Builds</span></span>
+            <span class="arr" aria-hidden="true">→</span>
+          </a>
+          <a class="door" href="https://www.linkedin.com/in/maverick-espinosa" target="_blank" rel="noopener">
+            <span><span class="name">LinkedIn</span><span class="sub">Professional</span></span>
+            <span class="arr" aria-hidden="true">→</span>
+          </a>
+          <a class="door" href="https://soundcloud.com/1fixate" target="_blank" rel="noopener">
+            <span><span class="name">SoundCloud</span><span class="sub">The Music</span></span>
+            <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <p class="tutoring"><strong>Tutoring and teaching through music: The 4rkhive.</strong> Reach out for a consultation.</p>
+      </section>
+
+      <!-- ======= ARCHIVE ======= -->
+      <div class="archive">
+        <p><span>My Minecraft Life Projector</span><span class="dot">·</span><span>The Oscillator</span><span class="dot">·</span><span>Mariko Mori Deep Dive</span><span class="dot">·</span><span>Aidlyst</span><span class="dot">·</span><span>VIDL</span></p>
+      </div>
+
+      <footer>
+        <p>4rkhive · Maverick Espinosa</p>
+      </footer>
+    </main>
+
+    <script>
+    (function(){
+      "use strict";
+      var RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      var NS = "http://www.w3.org/2000/svg";
+      function rnd(a, b){ return a + Math.random() * (b - a); }
+      function el(name, attrs){
+        var n = document.createElementNS(NS, name);
+        for (var k in attrs) n.setAttribute(k, attrs[k]);
+        return n;
+      }
+
+      /* ----- global pointer / parallax / energy state ----- */
+      var pointer = {x: -9999, y: -9999, nx: 0, ny: 0, active: false};
+      var parallax = {x: 0, y: 0, tx: 0, ty: 0};
+      var energy = {v: 0, target: 0, cx: 0, cy: 0, hasRoom: false};
+      window.addEventListener("pointermove", function(e){
+        pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+        pointer.nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+        pointer.ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+        parallax.tx = pointer.nx; parallax.ty = pointer.ny;
+      }, {passive: true});
+      window.addEventListener("pointerleave", function(){ pointer.active = false; });
+
+      /* ----- floating glyphs + quark tags: real physics bodies ----- */
+      var planeFar = document.getElementById("plane-far");
+      var planeMid = document.getElementById("plane-mid");
+      var glyphBodies = [];
+      if (planeFar){
+        var glyphs = ["π","e","φ","∞","∑","∫","Δ","λ","ψ","√","≈","θ","Ω","ħ","∇","∂","∮","∝","∴","ᚠ","ᚢ","ᚦ","ᚨ","ᚱ","ᚲ","ᛟ","ᛞ","ᛋ","ᛗ"];
+        var quarks = ["u","d","s","c","b","t"];
+        var isPhone = window.innerWidth < 700;
+        var nGlyph = isPhone ? 14 : 24, gi, gel;
+        for (gi = 0; gi < nGlyph; gi++){
+          gel = document.createElement("span");
+          gel.className = "glyph";
+          gel.textContent = glyphs[(Math.random() * glyphs.length) | 0];
+          gel.style.fontSize = rnd(15, 42).toFixed(0) + "px";
+          gel.style.opacity = rnd(.06, .16).toFixed(2);
+          planeFar.appendChild(gel);
+          glyphBodies.push({e: gel, hx: rnd(.02, .96), hy: rnd(.02, .94), x: 0, y: 0, vx: rnd(-.12, .12), vy: rnd(-.1, .1), seed: rnd(0, 6.28), init: false, tag: false});
+        }
+        for (gi = 0; gi < quarks.length; gi++){
+          gel = document.createElement("span");
+          gel.className = "qtag";
+          gel.textContent = quarks[gi];
+          gel.style.opacity = rnd(.12, .22).toFixed(2);
+          planeFar.appendChild(gel);
+          glyphBodies.push({e: gel, hx: rnd(.03, .94), hy: rnd(.04, .9), x: 0, y: 0, vx: rnd(-.1, .1), vy: rnd(-.08, .08), seed: rnd(0, 6.28), init: false, tag: true});
+        }
+      }
+      function stepGlyphs(t, dt){
+        var W = window.innerWidth, H = window.innerHeight;
+        var farX = parallax.x * 10, farY = parallax.y * 8 - window.scrollY * 0.02;
+        for (var i = 0; i < glyphBodies.length; i++){
+          var b = glyphBodies[i];
+          if (!b.init){ b.x = b.hx * W; b.y = b.hy * H; b.init = true; }
+          var hx = b.hx * W, hy = b.hy * H;
+          /* soft spring home + slow drift */
+          var fx = (hx - b.x) * 0.0016 + Math.sin(t * 0.24 + b.seed) * 0.0035;
+          var fy = (hy - b.y) * 0.0016 + Math.cos(t * 0.19 + b.seed * 1.7) * 0.003;
+          if (pointer.active){
+            var dx = pointer.x - b.x, dy = pointer.y - b.y;
+            var d2 = dx * dx + dy * dy, d = Math.sqrt(d2) || 1;
+            if (d < 78){ fx -= (dx / d) * (78 - d) * 0.0016; fy -= (dy / d) * (78 - d) * 0.0016; }
+            else if (d < 340){ fx += (dx / d) * 0.012 * (1 - d / 340); fy += (dy / d) * 0.012 * (1 - d / 340); }
+          }
+          b.vx = (b.vx + fx) * 0.94; b.vy = (b.vy + fy) * 0.94;
+          /* clamp velocity so motion stays weighted, never snappy */
+          b.vx = Math.max(-.55, Math.min(.55, b.vx)); b.vy = Math.max(-.55, Math.min(.55, b.vy));
+          b.x += b.vx; b.y += b.vy;
+          b.e.style.transform = "translate3d(" + (b.x + farX).toFixed(1) + "px," + (b.y + farY).toFixed(1) + "px,0)";
+        }
+        if (planeMid){
+          planeMid.style.transform = "translate3d(" + (parallax.x * 22).toFixed(1) + "px," + (parallax.y * 16 - window.scrollY * 0.05).toFixed(1) + "px,0)";
+        }
+      }
+
+      /* ----- sigil ring: tick marks + glyph ring ----- */
+      var ticks = document.getElementById("sigil-ticks");
+      if (ticks){
+        for (var ti = 0; ti < 72; ti++){
+          var ta = ti / 72 * Math.PI * 2, tr1 = 266, tr2 = (ti % 6 === 0) ? 283 : 275;
+          ticks.appendChild(el("line", {
+            x1: (Math.cos(ta) * tr1).toFixed(1), y1: (Math.sin(ta) * tr1).toFixed(1),
+            x2: (Math.cos(ta) * tr2).toFixed(1), y2: (Math.sin(ta) * tr2).toFixed(1),
+            "class": "s-tick"
+          }));
+        }
+      }
+      var sgl = document.getElementById("sigil-glyphs");
+      if (sgl){
+        var sg = ["π","φ","∞","λ","ψ","Δ","ᚦ","ᚨ","ᛟ","∑","∫","Ω","ħ","√","≈","ᚱ","ᛞ","θ"];
+        for (var si = 0; si < sg.length; si++){
+          var sa = si / sg.length * Math.PI * 2, sx = Math.cos(sa) * 246, sy = Math.sin(sa) * 246;
+          var t = el("text", {
+            x: sx.toFixed(1), y: sy.toFixed(1), "class": "s-glyph",
+            transform: "rotate(" + ((sa * 180 / Math.PI) + 90).toFixed(1) + " " + sx.toFixed(1) + " " + sy.toFixed(1) + ")"
+          });
+          t.textContent = sg[si];
+          sgl.appendChild(t);
+        }
+      }
+
+      /* ----- torus: true 3D projection, per-segment depth shading ----- */
+      function Torus(svg, R, r, rings, mers, segU, segV, nodeEvery){
+        if (!svg) return null;
+        var segs = [], nodes = [], i, j, k, ln, c, gEl;
+        function addSeg(u0, v0, u1, v1){ ln = el("line", {"class": "t-line"}); svg.appendChild(ln); segs.push({e: ln, u0: u0, v0: v0, u1: u1, v1: v1}); }
+        for (j = 0; j < rings; j++){
+          var v = j / rings * Math.PI * 2;
+          for (k = 0; k < segU; k++) addSeg(k / segU * Math.PI * 2, v, (k + 1) / segU * Math.PI * 2, v);
+        }
+        for (i = 0; i < mers; i++){
+          var u = i / mers * Math.PI * 2;
+          for (k = 0; k < segV; k++) addSeg(u, k / segV * Math.PI * 2, u, (k + 1) / segV * Math.PI * 2);
+        }
+        gEl = el("g", {}); svg.appendChild(gEl);
+        for (i = 0; i < mers; i += nodeEvery){
+          for (j = 0; j < rings; j++){
+            c = el("circle", {r: "2.1", "class": "t-node"});
+            gEl.appendChild(c);
+            nodes.push({e: c, u: i / mers * Math.PI * 2, v: j / rings * Math.PI * 2});
+          }
+        }
+        var FOCAL = 340;
+        function pt(u, v, rot, tilt){
+          var cu = Math.cos(u), su = Math.sin(u), cv = Math.cos(v);
+          var x = (R + r * cv) * cu, y = (R + r * cv) * su, z = r * Math.sin(v);
+          var ca = Math.cos(rot), sa = Math.sin(rot);
+          var x2 = x * ca - z * sa, z2 = x * sa + z * ca;
+          var cb = Math.cos(tilt), sb = Math.sin(tilt);
+          var y2 = y * cb - z2 * sb, z3 = y * sb + z2 * cb;
+          var s = FOCAL / (FOCAL - z3); /* perspective divide */
+          return [x2 * s, y2 * s, z3];
+        }
+        var EXT = R + r;
+        return {
+          render: function(rot, tilt){
+            var n, m, o, P0, P1, dep, op;
+            for (n = 0; n < segs.length; n++){
+              o = segs[n];
+              P0 = pt(o.u0, o.v0, rot, tilt); P1 = pt(o.u1, o.v1, rot, tilt);
+              dep = ((P0[2] + P1[2]) * 0.5 / EXT + 1) * 0.5; /* 0 far, 1 near */
+              op = 0.05 + dep * dep * 0.72;
+              o.e.setAttribute("x1", P0[0].toFixed(1)); o.e.setAttribute("y1", P0[1].toFixed(1));
+              o.e.setAttribute("x2", P1[0].toFixed(1)); o.e.setAttribute("y2", P1[1].toFixed(1));
+              o.e.style.strokeOpacity = op.toFixed(2);
+              o.e.style.strokeWidth = (0.5 + dep * 1.3).toFixed(2);
+            }
+            for (m = 0; m < nodes.length; m++){
+              var P = pt(nodes[m].u, nodes[m].v, rot, tilt);
+              dep = (P[2] / EXT + 1) * 0.5;
+              nodes[m].e.setAttribute("cx", P[0].toFixed(1));
+              nodes[m].e.setAttribute("cy", P[1].toFixed(1));
+              nodes[m].e.setAttribute("r", (0.8 + dep * 1.9).toFixed(2));
+              nodes[m].e.setAttribute("opacity", (0.10 + dep * dep * 0.88).toFixed(2));
+            }
+          }
+        };
+      }
+      var torusMain = Torus(document.getElementById("torus-main"), 62, 30, 7, 14, 30, 18, 2);
+      var torusMini = Torus(document.getElementById("torus-mini"), 62, 30, 5, 10, 22, 14, 3);
+
+      /* ----- drag-to-spin with inertia (torus + tesseract share the pattern) ----- */
+      function makeDraggable(elm, state, scale){
+        if (!elm || RM) return;
+        var lastX = 0, lastY = 0, lastT = 0;
+        elm.addEventListener("pointerdown", function(e){
+          state.dragging = true; lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
+          state.vx = 0; state.vy = 0;
+          try { elm.setPointerCapture(e.pointerId); } catch (err) {}
+          e.preventDefault();
+        });
+        elm.addEventListener("pointermove", function(e){
+          if (!state.dragging) return;
+          var now = performance.now(), dt = Math.max(1, now - lastT);
+          var dx = e.clientX - lastX, dy = e.clientY - lastY;
+          state.rot += dx * scale; state.tilt += dy * scale;
+          state.tilt = Math.max(-1.4, Math.min(1.4, state.tilt));
+          state.vx = (dx * scale) / dt * 16.7; state.vy = (dy * scale) / dt * 16.7;
+          lastX = e.clientX; lastY = e.clientY; lastT = now;
+        });
+        function end(){ state.dragging = false; }
+        elm.addEventListener("pointerup", end);
+        elm.addEventListener("pointercancel", end);
+      }
+      var torusState = {rot: 0.7, tilt: 0.98, vx: 0, vy: 0, dragging: false};
+      var torusMiniState = {rot: 0.4, tilt: 0.9};
+      makeDraggable(document.getElementById("torus-main"), torusState, 0.008);
+
+      /* ----- tesseract: 4D rotation in XW/YW/ZW planes, 4D->3D->2D projection + shadow ----- */
+      var tessSvg = document.getElementById("tess");
+      var TV = [], TE = [], tessDots = [], tessShadow = [];
+      var tessState = {rot: 0.5, tilt: 0.4, vx: 0, vy: 0, dragging: false, aXW: 0.4, aYW: 0.2, aZW: 0.9};
+      if (tessSvg){
+        var n2, a2, b2, diff;
+        for (n2 = 0; n2 < 16; n2++) TV.push([(n2 & 1) ? 1 : -1, (n2 & 2) ? 1 : -1, (n2 & 4) ? 1 : -1, (n2 & 8) ? 1 : -1]);
+        for (a2 = 0; a2 < 16; a2++){
+          for (b2 = a2 + 1; b2 < 16; b2++){
+            diff = a2 ^ b2;
+            if (diff && (diff & (diff - 1)) === 0) TE.push([a2, b2]);
+          }
+        }
+        TE.forEach(function(){ tessShadow.push(tessSvg.appendChild(el("line", {"class": "x-shadow"}))); });
+        TE.forEach(function(e){ e.push(tessSvg.appendChild(el("line", {"class": "x-line"}))); });
+        TV.forEach(function(){ tessSvg.appendChild(el("circle", {r: "1.8", "class": "x-dot"})); });
+        tessDots = tessSvg.querySelectorAll(".x-dot");
+        /* drag reuses the same state shape: rot drives ZW, tilt drives XW */
+        (function(){
+          if (RM) return;
+          var lastX = 0, lastY = 0, lastT = 0;
+          tessSvg.addEventListener("pointerdown", function(e){
+            tessState.dragging = true; lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
+            tessState.vx = 0; tessState.vy = 0;
+            try { tessSvg.setPointerCapture(e.pointerId); } catch (err) {}
+            e.preventDefault();
+          });
+          tessSvg.addEventListener("pointermove", function(e){
+            if (!tessState.dragging) return;
+            var now = performance.now(), dt = Math.max(1, now - lastT);
+            var dx = e.clientX - lastX, dy = e.clientY - lastY;
+            tessState.aZW += dx * 0.009; tessState.aXW += dy * 0.009;
+            tessState.vx = dx * 0.009 / dt * 16.7; tessState.vy = dy * 0.009 / dt * 16.7;
+            lastX = e.clientX; lastY = e.clientY; lastT = now;
+          });
+          function end(){ tessState.dragging = false; }
+          tessSvg.addEventListener("pointerup", end);
+          tessSvg.addEventListener("pointercancel", end);
+        })();
+      }
+      function renderTess(){
+        if (!tessSvg) return;
+        var cX = Math.cos(tessState.aXW), sX = Math.sin(tessState.aXW);
+        var cY = Math.cos(tessState.aYW), sY = Math.sin(tessState.aYW);
+        var cZ = Math.cos(tessState.aZW), sZ = Math.sin(tessState.aZW);
+        var tb = 0.5, cb = Math.cos(tb), sb = Math.sin(tb);
+        var pts = [], deps = [], i, v, x, y, z, w, tmp;
+        for (i = 0; i < 16; i++){
+          v = TV[i]; x = v[0]; y = v[1]; z = v[2]; w = v[3];
+          tmp = x * cX - w * sX; w = x * sX + w * cX; x = tmp;        /* XW */
+          tmp = y * cY - w * sY; w = y * sY + w * cY; y = tmp;        /* YW */
+          tmp = z * cZ - w * sZ; w = z * sZ + w * cZ; z = tmp;        /* ZW */
+          var sc4 = 3.2 / (3.2 - w);                                  /* 4D -> 3D perspective */
+          var X = x * sc4, Y = y * sc4, Z = z * sc4;
+          var sc3 = 3.6 / (3.6 - Z);                                  /* 3D -> 2D perspective */
+          pts.push([X * sc3 * 24, (Y * cb - Z * sb) * sc3 * 24]);
+          deps.push((w * 0.5 + Z * 0.5 + 2) / 4);                     /* 0 far, 1 near */
+        }
+        for (i = 0; i < TE.length; i++){
+          var e = TE[i], L = e[2], S = tessShadow[i], dep = (deps[e[0]] + deps[e[1]]) * 0.5;
+          L.setAttribute("x1", pts[e[0]][0].toFixed(1)); L.setAttribute("y1", pts[e[0]][1].toFixed(1));
+          L.setAttribute("x2", pts[e[1]][0].toFixed(1)); L.setAttribute("y2", pts[e[1]][1].toFixed(1));
+          L.style.strokeOpacity = (0.10 + dep * dep * 0.75).toFixed(2);
+          L.style.strokeWidth = (0.5 + dep * 1.2).toFixed(2);
+          /* shadow: same 3D form flattened onto a plane below, offset down */
+          S.setAttribute("x1", (pts[e[0]][0] * 0.92 + 5).toFixed(1)); S.setAttribute("y1", (46 + pts[e[0]][1] * 0.14).toFixed(1));
+          S.setAttribute("x2", (pts[e[1]][0] * 0.92 + 5).toFixed(1)); S.setAttribute("y2", (46 + pts[e[1]][1] * 0.14).toFixed(1));
+        }
+        for (i = 0; i < 16; i++){
+          tessDots[i].setAttribute("cx", pts[i][0].toFixed(1));
+          tessDots[i].setAttribute("cy", pts[i][1].toFixed(1));
+          tessDots[i].setAttribute("r", (0.9 + deps[i] * 1.7).toFixed(2));
+          tessDots[i].setAttribute("opacity", (0.2 + deps[i] * 0.8).toFixed(2));
+        }
+      }
+
+      /* ----- particles: velocity, pointer spring/repulsion, room attraction ----- */
+      var cv = document.getElementById("field");
+      var ctx = cv ? cv.getContext("2d") : null;
+      var W = 0, H = 0, parts = [];
+      var waves = [
+        {y: .20, amp: 15, len: .010, sp: .50, ph: 0},
+        {y: .55, amp: 22, len: .0075, sp: .34, ph: 2.1},
+        {y: .84, amp: 12, len: .014, sp: .62, ph: 4.2}
+      ];
+      function sizeField(){
+        if (!cv) return;
+        W = cv.width = window.innerWidth;
+        H = cv.height = window.innerHeight;
+        var count = W < 700 ? 26 : Math.max(30, Math.min(60, (W / 22) | 0));
+        parts = [];
+        for (var i = 0; i < count; i++){
+          parts.push({x: Math.random() * W, y: Math.random() * H, vx: rnd(-.14, .14), vy: rnd(-.1, .06), a: rnd(.14, .48), r: rnd(.7, 1.8), plus: Math.random() < .22, seed: rnd(0, 6.28)});
+        }
+      }
+      function stepParticles(t){
+        for (var i = 0; i < parts.length; i++){
+          var p = parts[i];
+          var fx = Math.sin(t * 0.3 + p.seed) * 0.0022, fy = Math.cos(t * 0.24 + p.seed * 1.6) * 0.0018 - 0.0006;
+          if (pointer.active){
+            var dx = pointer.x - p.x, dyv = pointer.y - p.y;
+            var d = Math.sqrt(dx * dx + dyv * dyv) || 1;
+            if (d < 62){ fx -= (dx / d) * (62 - d) * 0.0011; fy -= (dyv / d) * (62 - d) * 0.0011; }
+            else if (d < 300){ fx += (dx / d) * 0.010 * (1 - d / 300); fy += (dyv / d) * 0.010 * (1 - d / 300); }
+          }
+          if (energy.v > 0.02 && energy.hasRoom){
+            var ex = energy.cx - p.x, ey = energy.cy - p.y;
+            var ed = Math.sqrt(ex * ex + ey * ey) || 1;
+            if (ed > 30 && ed < 620){ fx += (ex / ed) * 0.014 * energy.v; fy += (ey / ed) * 0.014 * energy.v; }
+          }
+          p.vx = (p.vx + fx) * 0.965; p.vy = (p.vy + fy) * 0.965;
+          p.vx = Math.max(-.85, Math.min(.85, p.vx)); p.vy = Math.max(-.85, Math.min(.85, p.vy));
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < -6) p.x = W + 6; if (p.x > W + 6) p.x = -6;
+          if (p.y < -6) p.y = H + 6; if (p.y > H + 6) p.y = -6;
+        }
+      }
+      function drawField(t){
+        if (!ctx) return;
+        ctx.clearRect(0, 0, W, H);
+        var wi, x, y, w, i, p;
+        for (wi = 0; wi < waves.length; wi++){
+          w = waves[wi];
+          ctx.beginPath();
+          for (x = 0; x <= W; x += 7){
+            y = H * w.y + Math.sin(x * w.len + t * w.sp + w.ph) * w.amp + Math.sin(x * w.len * 2.63 - t * w.sp * .7 + w.ph) * w.amp * .35;
+            /* local displacement: particles passing near the trace push it */
+            var disp = 0;
+            for (i = 0; i < parts.length; i++){
+              p = parts[i];
+              var pdy = p.y - y, pdx = p.x - x;
+              if (pdy > -46 && pdy < 46 && pdx > -46 && pdx < 46){
+                var inf = Math.exp(-(pdx * pdx + pdy * pdy) / 700);
+                disp += (p.vy * 9 + (pdy < 0 ? -1 : 1) * 2.4) * inf;
+              }
+            }
+            y += Math.max(-13, Math.min(13, disp));
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = "rgba(157,255,60,.055)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        /* near-plane parallax: particles drawn offset by pointer, nearest layer moves most */
+        var nx = parallax.x * 16, ny = parallax.y * 12;
+        for (i = 0; i < parts.length; i++){
+          p = parts[i];
+          var px = p.x + nx * (0.4 + p.r * 0.35), py = p.y + ny * (0.4 + p.r * 0.35);
+          if (py < -8 || py > H + 8) continue;
+          ctx.fillStyle = "rgba(196,255,150," + p.a.toFixed(2) + ")";
+          if (p.plus){
+            ctx.fillRect(px - 3.2, py - .7, 6.4, 1.4);
+            ctx.fillRect(px - .7, py - 3.2, 1.4, 6.4);
+          } else {
+            ctx.beginPath(); ctx.arc(px, py, p.r, 0, 6.2832); ctx.fill();
+          }
+        }
+      }
+
+      /* ----- exhibit tilt: 3D toward pointer, specular glare, spring settle ----- */
+      var tiltCards = [];
+      function addTilt(elm, maxRx, maxRy, isLead){
+        if (!elm || RM) return;
+        var glare = document.createElement("div");
+        glare.className = "glare"; glare.setAttribute("aria-hidden", "true");
+        elm.appendChild(glare);
+        var st = {e: elm, rx: 0, ry: 0, vrx: 0, vry: 0, tx: 0, ty: 0, maxRx: maxRx, maxRy: maxRy};
+        tiltCards.push(st);
+        elm.addEventListener("pointermove", function(e){
+          var r = elm.getBoundingClientRect();
+          var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+          var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+          st.ty = nx * maxRy; st.tx = -ny * maxRx;
+          elm.style.setProperty("--gx", ((nx * 0.5 + 0.5) * 100).toFixed(1) + "%");
+          elm.style.setProperty("--gy", ((ny * 0.5 + 0.5) * 100).toFixed(1) + "%");
+          elm.style.setProperty("--go", "1");
+        });
+        elm.addEventListener("pointerleave", function(){
+          st.tx = 0; st.ty = 0;
+          elm.style.setProperty("--go", "0");
+        });
+        if (isLead){
+          elm.addEventListener("pointerenter", function(){
+            var r = elm.getBoundingClientRect();
+            energy.cx = r.left + r.width * 0.5; energy.cy = r.top + r.height * 0.5;
+            energy.hasRoom = true; energy.target = 1;
+          });
+          elm.addEventListener("pointerleave", function(){ energy.target = 0; energy.hasRoom = false; });
+        }
+      }
+      var leadEls = document.querySelectorAll(".lead-grid .exhibit");
+      for (var li = 0; li < leadEls.length; li++) addTilt(leadEls[li], 8, 11, true);
+      var wingEls = document.querySelectorAll(".wing-card");
+      for (var wi2 = 0; wi2 < wingEls.length; wi2++) addTilt(wingEls[wi2], 5, 7, false);
+      addTilt(document.querySelector(".profile-card"), 4, 6, false);
+      function stepTilt(){
+        for (var i = 0; i < tiltCards.length; i++){
+          var s = tiltCards[i];
+          /* spring: stiff pull to target, damped velocity = weighted settle, slight overshoot */
+          s.vrx += (s.tx - s.rx) * 0.14; s.vry += (s.ty - s.ry) * 0.14;
+          s.vrx *= 0.76; s.vry *= 0.76;
+          s.rx += s.vrx; s.ry += s.vry;
+          if (Math.abs(s.rx) < 0.01 && Math.abs(s.vrx) < 0.01) s.rx = 0;
+          if (Math.abs(s.ry) < 0.01 && Math.abs(s.vry) < 0.01) s.ry = 0;
+          s.e.style.transform = "perspective(1100px) rotateX(" + s.rx.toFixed(2) + "deg) rotateY(" + s.ry.toFixed(2) + "deg)";
+        }
+      }
+
+      /* ----- main loop: visibility + offscreen aware ----- */
+      var frameNo = 0, lastNow = 0, tabVisible = !document.hidden, lobbyVisible = true;
+      document.addEventListener("visibilitychange", function(){ tabVisible = !document.hidden; });
+      if ("IntersectionObserver" in window){
+        var lobbyEl = document.querySelector(".lobby");
+        if (lobbyEl) new IntersectionObserver(function(en){ lobbyVisible = en[0].isIntersecting; }, {threshold: 0}).observe(lobbyEl);
+      }
+      function stepSpin(state, idleRot, idleTiltRate, dt, boost){
+        if (!state.dragging){
+          state.rot += state.vx; state.tilt += state.vy;
+          state.vx *= 0.955; state.vy *= 0.955; /* angular momentum decay */
+          state.rot += idleRot * dt * boost;
+          state.tilt += Math.sin(performance.now() / 9000) * idleTiltRate * dt;
+          state.tilt += (0.95 - state.tilt) * 0.002; /* ease back toward idle tilt */
+          if (Math.abs(state.vx) < 0.0004) state.vx = 0;
+          if (Math.abs(state.vy) < 0.0004) state.vy = 0;
+        }
+        state.tilt = Math.max(-1.5, Math.min(1.5, state.tilt));
+      }
+      function frame(now){
+        requestAnimationFrame(frame);
+        if (!tabVisible) return;
+        var dt = Math.min(0.05, lastNow ? (now - lastNow) / 1000 : 0.016);
+        lastNow = now;
+        var t = now / 1000;
+        parallax.x += (parallax.tx - parallax.x) * 0.045;
+        parallax.y += (parallax.ty - parallax.y) * 0.045;
+        energy.v += (energy.target - energy.v) * 0.06;
+        stepParticles(t);
+        drawField(t);
+        stepGlyphs(t, dt);
+        stepTilt();
+        if (frameNo % 2 === 0 && lobbyVisible){
+          var boost = 1 + energy.v * 0.9;
+          stepSpin(torusState, 0.11, 0.02, dt * 2, boost);
+          if (torusMain) torusMain.render(torusState.rot, torusState.tilt);
+          torusMiniState.rot -= 0.16 * dt * 2 * boost;
+          if (torusMini) torusMini.render(torusMiniState.rot, torusMiniState.tilt + Math.sin(t * 0.09) * 0.08);
+          if (!tessState.dragging){
+            tessState.aXW += (tessState.vy + 0.11 * dt * 2); tessState.aYW += 0.07 * dt * 2;
+            tessState.aZW += (tessState.vx + 0.09 * dt * 2);
+            tessState.vx *= 0.955; tessState.vy *= 0.955;
+          }
+          renderTess();
+        }
+        frameNo++;
+      }
+      sizeField();
+      window.addEventListener("resize", sizeField);
+      if (RM){
+        /* one static 3D frame, no loops, no tilt */
+        if (planeFar) for (var ri = 0; ri < glyphBodies.length; ri++){ var rb = glyphBodies[ri]; rb.e.style.transform = "translate3d(" + (rb.hx * window.innerWidth).toFixed(1) + "px," + (rb.hy * window.innerHeight).toFixed(1) + "px,0)"; }
+        drawField(3.2);
+        if (torusMain) torusMain.render(0.7, 0.98);
+        if (torusMini) torusMini.render(0.4, 0.9);
+        renderTess();
+      } else {
+        requestAnimationFrame(frame);
+      }
+    })();
+    </script>
+  </body>
+</html>
