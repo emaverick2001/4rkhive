@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4rkhive — Music</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #0a0a0a; color: #e8e6e1;
+    font-family: Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    max-width: 760px; margin: 0 auto; padding: 56px 24px 8px;
+  }
+  header h1 {
+    font-size: 28px; font-weight: normal; letter-spacing: .35em;
+    text-transform: uppercase; margin: 0 0 10px;
+  }
+  header a.back {
+    color: #8f8b82; text-decoration: none; font-size: 14px; letter-spacing: .08em;
+  }
+  header a.back:hover { color: #e8e6e1; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px; }
+  .track {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 12px; border-top: 1px solid #26241f;
+  }
+  .track:last-child { border-bottom: 1px solid #26241f; }
+  .track.active { background: #141310; }
+  .play {
+    flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid #4a463d; background: transparent; color: #e8e6e1;
+    font-size: 14px; cursor: pointer; line-height: 1;
+  }
+  .play:hover { border-color: #e8e6e1; }
+  .meta { flex: 1 1 auto; min-width: 0; }
+  .title { font-size: 19px; }
+  .title a { color: inherit; text-decoration: none; }
+  .title a:hover { text-decoration: underline; }
+  .dur { color: #8f8b82; font-size: 14px; margin-top: 2px; }
+  .dl {
+    color: #8f8b82; text-decoration: none; font-size: 13px;
+    letter-spacing: .12em; text-transform: uppercase;
+  }
+  .dl:hover { color: #e8e6e1; }
+  #bar {
+    position: sticky; bottom: 0; background: rgba(10,10,10,.92);
+    border-top: 1px solid #26241f; backdrop-filter: blur(6px);
+  }
+  #bar .inner {
+    max-width: 760px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  #now { flex: 1 1 auto; color: #8f8b82; font-size: 14px; min-width: 0;
+         white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  audio { flex: 0 1 420px; width: 420px; max-width: 60vw; height: 36px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>4rkhive</h1>
+  <a class="back" href="index.html">&larr; Museum</a>
+</header>
+<main id="list"></main>
+<div id="bar">
+  <div class="inner">
+    <div id="now">Select a track</div>
+    <audio id="player" controls preload="none"></audio>
+  </div>
+</div>
+<script>
+  var TRACKS = [
+    {"slug": "yix-beat-vocals", "title": "🗣️ <Yix>", "file": "audio/yix-beat-vocals.m4a", "duration": "3:10"},
+    {"slug": "dreams", "title": "☠️", "file": "audio/dreams.m4a", "duration": "2:31"},
+    {"slug": "sossasteve", "title": "🗣️🫜 <Yix>", "file": "audio/sossasteve.mp3", "duration": "2:41"},
+    {"slug": "sirens", "title": "🛩️🪐😈", "file": "audio/sirens.m4a", "duration": "3:39"},
+    {"slug": "remnant-160-tenji-x-nightiger-160-a", "title": "🧠 <Yo x nightiger>", "file": "audio/remnant-160-tenji-x-nightiger-160-a.mp3", "duration": "2:12"},
+    {"slug": "remnant160-tenji-x-nightiger-em", "title": "🔍<Yo x nightiger>", "file": "audio/remnant160-tenji-x-nightiger-em.m4a", "duration": "2:36"},
+    {"slug": "shattermind170-jayysoul-x-tenji-cmaj", "title": "😘👽<Yo x Jayysoul>", "file": "audio/shattermind170-jayysoul-x-tenji-cmaj.mp3", "duration": "2:27"},
+    {"slug": "violet-x-meta-type-beat", "title": "⚡️🔄", "file": "audio/violet-x-meta-type-beat.mp3", "duration": "4:32"},
+    {"slug": "spookycreepyloopsnippet", "title": "🫆👤👹", "file": "audio/spookycreepyloopsnippet.mp3", "duration": "0:50"},
+    {"slug": "kirai-type-beat", "title": "🔮", "file": "audio/kirai-type-beat.mp3", "duration": "2:28"},
+    {"slug": "savestate-type-beat", "title": "☯️", "file": "audio/savestate-type-beat.mp3", "duration": "4:40"},
+    {"slug": "sad-hyperpop-sample", "title": "🪅", "file": "audio/sad-hyperpop-sample.mp3", "duration": "1:15"},
+    {"slug": "savestate-ddertbag-ripsquad-type-beat", "title": "🦠", "file": "audio/savestate-ddertbag-ripsquad-type-beat.m4a", "duration": "2:05"},
+    {"slug": "discovery", "title": "❤️‍🔥", "file": "audio/discovery.mp3", "duration": "2:34"},
+    {"slug": "starboy-type-beat", "title": "✨", "file": "audio/starboy-type-beat.mp3", "duration": "2:36"},
+    {"slug": "wlr-rage-saw-type-beat-rough-draft", "title": "🖕🏽", "file": "audio/wlr-rage-saw-type-beat-rough-draft.mp3", "duration": "1:59"},
+    {"slug": "ivyleague-type-beat", "title": "🧪", "file": "audio/ivyleague-type-beat.m4a", "duration": "2:36"},
+    {"slug": "ripsquad-type-beat", "title": "👥", "file": "audio/ripsquad-type-beat.m4a", "duration": "2:26"},
+    {"slug": "lostinspace", "title": "💫", "file": "audio/lostinspace.m4a", "duration": "2:46"}
+  ];
+  var list = document.getElementById("list");
+  var player = document.getElementById("player");
+  var now = document.getElementById("now");
+  var current = null;
+
+  TRACKS.forEach(function (t) {
+    var row = document.createElement("div");
+    row.className = "track";
+    row.id = t.slug;
+    row.innerHTML =
+      '<button class="play" aria-label="Play">&#9654;</button>' +
+      '<div class="meta"><div class="title"><a href="#' + t.slug + '">' +
+      t.title + '</a></div><div class="dur">' + t.duration + '</div></div>' +
+      '<a class="dl" href="' + t.file + '" download>Download</a>';
+    row.querySelector(".play").addEventListener("click", function () { toggle(t, row); });
+    t._row = row; t._btn = row.querySelector(".play");
+    list.appendChild(row);
+  });
+
+  function setRow(t, playing) {
+    t._btn.innerHTML = playing ? "&#10074;&#10074;" : "&#9654;";
+    t._row.classList.toggle("active", !!current && current.slug === t.slug);
+  }
+  function load(t) {
+    if (current) setRow(current, false);
+    current = t;
+    player.src = t.file;
+    now.textContent = t.title + " — " + t.duration;
+    setRow(t, false);
+  }
+  function toggle(t, row) {
+    if (!current || current.slug !== t.slug) { load(t); player.play(); return; }
+    if (player.paused) player.play(); else player.pause();
+  }
+  player.addEventListener("play", function () { if (current) setRow(current, true); });
+  player.addEventListener("pause", function () { if (current) setRow(current, false); });
+  player.addEventListener("ended", function () { if (current) setRow(current, false); });
+
+  function openHash() {
+    var slug = location.hash.replace("#", "");
+    var t = TRACKS.filter(function (x) { return x.slug === slug; })[0];
+    if (t) { load(t); t._row.scrollIntoView({ block: "center" }); }
+  }
+  window.addEventListener("hashchange", openHash);
+  openHash();
+</script>
+</body>
+</html>
